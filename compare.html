@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Klook 札幌南北线选团对比 &amp; 松山湖⇄香港机场交通核算</title>
+<style>
+:root {
+  --paper: #F4F7FA;
+  --surface: #FFFFFF;
+  --ink: #102030;
+  --muted: #526478;
+  --line: #DAE3EE;
+  --harbor: #1B4D7E;
+  --harbor-soft: #EAF3FB;
+  --brick: #B84230;
+  --brick-soft: #FDF0ED;
+  --pine: #1E6B52;
+  --pine-soft: #E8F6F0;
+  --amber: #A15C12;
+  --amber-soft: #FEF5E6;
+  --plum: #663C8C;
+  --plum-soft: #F4EEFA;
+  --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding-bottom: 112px;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.58;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--harbor); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0E2A47 0%, #1B4D7E 55%, #275E7A 100%);
+  color: #fff;
+  padding: 34px 20px 28px;
+}
+.hero-inner { max-width: 1160px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.26);
+  padding: 4px 11px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.2vw, 33px);
+  line-height: 1.25;
+}
+.hero-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: rgba(255,255,255,.86);
+  max-width: 780px;
+}
+.preset-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.preset-btn {
+  border: 1px solid rgba(255,255,255,.32);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font: 600 13px var(--sans);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.preset-btn:hover, .preset-btn.active {
+  background: #fff;
+  color: var(--harbor);
+  border-color: #fff;
+}
+
+/* Sticky Top Nav */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top-nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 700 14px var(--sans);
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.nav-btn:hover { background: var(--harbor-soft); color: var(--harbor); }
+.nav-btn.active { background: var(--harbor); color: #fff; }
+
+/* Main Container */
+.container { max-width: 1160px; margin: 0 auto; padding: 22px 16px 36px; }
+.section-view { display: none; }
+.section-view.active { display: block; }
+.show-all .section-view { display: block; margin-bottom: 34px; }
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sec-head h2 { margin: 0; font-size: 21px; color: var(--ink); }
+.sec-sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* Planner Criteria Strip */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.criteria-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--harbor);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+.criteria-card strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+.criteria-card span { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.f-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 13px var(--sans);
+  padding: 6px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.f-btn:hover { border-color: var(--harbor); color: var(--harbor); }
+.f-btn.active { background: var(--harbor); color: #fff; border-color: var(--harbor); }
+
+/* Tour Cards */
+.tour-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.tour-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: relative;
+  transition: border-color .18s, box-shadow .18s, transform .12s;
+}
+.tour-card:hover { border-color: #9BBBE0; box-shadow: 0 8px 24px rgba(16,32,48,.06); }
+.tour-card.selected {
+  border-color: var(--pine);
+  box-shadow: 0 10px 28px rgba(30,107,82,.14);
+  background: linear-gradient(180deg, #FBFEFC 0%, #FFFFFF 35%);
+}
+.tour-card.warn-card { border-color: #E8C6BF; background: #FFFDFC; }
+.tour-card.soldout-card { opacity: .72; background: #F8FAFC; }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.b-crown { background: var(--brick); color: #fff; }
+.b-deal { background: #C83E2B; color: #fff; }
+.b-pine { background: var(--pine-soft); color: var(--pine); }
+.b-harbor { background: var(--harbor-soft); color: var(--harbor); }
+.b-amber { background: var(--amber-soft); color: var(--amber); }
+.b-plum { background: var(--plum-soft); color: var(--plum); }
+.b-gray { background: #E9EEF4; color: #526478; }
+
+.tour-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.32; }
+.tour-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.price-box { text-align: right; flex-shrink: 0; }
+.price-main { font-size: 24px; font-weight: 800; color: var(--brick); line-height: 1.1; }
+.price-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.price-eff { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+
+/* Dimension Grid inside Card */
+.dim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+  background: #F7F9FC;
+  border: 1px solid #E5ECF4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+.dim-item strong { color: var(--ink); }
+.dim-item span { color: #36495E; }
+
+/* Stay-Duration Visual Bar */
+.bar-wrap { margin-top: 2px; }
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.dur-bar {
+  display: flex;
+  height: 24px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #E8EEF5;
+  gap: 2px;
+}
+.dur-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.s-zoo { background: #1B4D7E; }
+.s-tree { background: #2D7A5E; }
+.s-fall { background: #2286A8; }
+.s-snow { background: #6C7F94; }
+.s-ningle { background: #B85B22; }
+.s-pond { background: #4F6DB8; }
+.s-hell { background: #A83E32; }
+.s-usu { background: #1B5E7E; }
+.s-toya { background: #2B846B; }
+.s-kyo { background: #3E8E5A; }
+.s-lunch { background: #C27B1A; }
+.s-outlet { background: #744A9B; }
+.s-other { background: #8B9BAE; }
+
+.stops-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stops-list li {
+  font-size: 11.5px;
+  background: #F1F5FA;
+  color: #2B3F54;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.stops-list li.hl { background: var(--pine-soft); color: var(--pine); font-weight: 700; }
+.stops-list li.warn { background: var(--brick-soft); color: var(--brick); font-weight: 700; }
+
+.review-box {
+  font-size: 12.5px;
+  background: #FCFBF8;
+  border: 1px solid #EBE3D5;
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: #3B4958;
+}
+.review-box div { margin: 2px 0; }
+.pro { color: var(--pine); font-weight: 700; }
+.con { color: var(--brick); font-weight: 700; }
+
+.meet-line {
+  font-size: 12.5px;
+  color: var(--harbor);
+  background: var(--harbor-soft);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 9px;
+  padding-top: 4px;
+}
+.btn-select {
+  flex: 1;
+  border: 1.5px solid var(--pine);
+  background: #fff;
+  color: var(--pine);
+  font: 700 13.5px var(--sans);
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-select:hover { background: var(--pine-soft); }
+.tour-card.selected .btn-select { background: var(--pine); color: #fff; }
+.btn-klook {
+  border: 1.5px solid var(--brick);
+  background: var(--brick);
+  color: #fff;
+  font: 700 13.5px var(--sans);
+  padding: 9px 14px;
+  border-radius: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+.btn-klook:hover { background: #9C3525; text-decoration: none; }
+
+/* Matrix Table */
+.card-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.card-box h3 { margin: 0 0 12px; font-size: 16.5px; color: var(--ink); }
+.data-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th, .data-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.data-table th { background: #F3F7FB; font-weight: 700; color: var(--ink); }
+.data-table tr.rec-row td { background: #F3FAF6; }
+.data-table tr.bad-row td { background: #FFF6F4; }
+
+/* Transit Section */
+.transit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.transit-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.transit-card h3 { margin: 0 0 6px; font-size: 17.5px; }
+.t-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.t-kpi {
+  background: var(--harbor-soft);
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.t-kpi.warn { background: var(--brick-soft); }
+.t-kpi.good { background: var(--pine-soft); }
+.t-kpi small { display: block; font-size: 11px; color: var(--muted); }
+.t-kpi strong { font-size: 15.5px; color: var(--ink); }
+
+.timeline {
+  border-left: 2.5px solid #C8D9EB;
+  margin: 10px 0 14px 8px;
+  padding-left: 16px;
+}
+.tl-step { position: relative; margin-bottom: 13px; }
+.tl-step::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--harbor);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--harbor);
+}
+.tl-step.danger::before { background: var(--brick); box-shadow: 0 0 0 2px var(--brick); }
+.tl-step.good::before { background: var(--pine); box-shadow: 0 0 0 2px var(--pine); }
+.tl-time { font-size: 12.5px; font-weight: 800; color: var(--harbor); }
+.tl-step.danger .tl-time { color: var(--brick); }
+.tl-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+.tl-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.tl-cost {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+.alert-box {
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.alert-danger { background: var(--brick-soft); border: 1px solid #E9C1B9; color: #7C2417; }
+.alert-good { background: var(--pine-soft); border: 1px solid #B9DFCE; color: #144B39; }
+
+.ret-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.ret-opt {
+  border: 1.5px solid var(--line);
+  background: #FAFBFD;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sans);
+}
+.ret-opt.active { border-color: var(--harbor); background: var(--harbor-soft); }
+.ret-opt strong { display: block; font-size: 12.5px; color: var(--ink); }
+.ret-opt span { display: block; font-size: 14px; font-weight: 800; color: var(--brick); margin: 3px 0; }
+.ret-opt small { display: block; font-size: 11px; color: var(--muted); }
+
+/* Sticky Bottom Decision Bar */
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(16,32,48,.96);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding: 11px 16px;
+  box-shadow: 0 -8px 26px rgba(0,0,0,.22);
+}
+.sticky-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pick-summary { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
+.pick-chip {
+  background: rgba(255,255,255,.11);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.pick-chip strong { color: #8DE5C4; }
+.total-right { display: flex; align-items: center; gap: 12px; }
+.grand-num { text-align: right; }
+.grand-num small { display: block; font-size: 11px; color: rgba(255,255,255,.75); }
+.grand-num strong { font-size: 21px; color: #FFD17A; }
+.copy-btn {
+  border: none;
+  background: #27A078;
+  color: #fff;
+  font: 700 13px var(--sans);
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: #1F8764; }
+
+.toast {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #102030;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 120;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 860px) {
+  .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+  .tour-grid, .transit-grid { grid-template-columns: 1fr; }
+  .ret-selector { grid-template-columns: 1fr; }
+  .sticky-inner { gap: 8px; }
+  .pick-summary { font-size: 11.5px; gap: 6px; }
+  .grand-num strong { font-size: 18px; }
+  body { padding-bottom: 148px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">2026.12.16 – 12.22 独立选团 &amp; 交通决策页（不影响主攻略）</div>
+    <h1>Klook 札幌南北线多套餐横向比选 &amp; 松山湖⇄香港机场交通核算</h1>
+    <p class="hero-sub">基于 2026-12-10 Klook 官网 12/19（北线）与 12/21（南线）实时余位与真实行程时长抓取。点击任意方案上的「选中」即可实时算总账并一键复制结果发给对象！</p>
+    <div class="preset-strip">
+      <button class="preset-btn active" onclick="applyPreset('A', this)">🌟 一键选 组合A：狂拍均衡性价比王（团费 ¥1,510）</button>
+      <button class="preset-btn" onclick="applyPreset('A2', this)">☀️ 一键选 组合A2：光线最优+有珠山100分（团费 ¥1,450）</button>
+      <button class="preset-btn" onclick="applyPreset('B', this)">💰 一键选 组合B：薅5折半价极省档（团费 ¥1,238）</button>
+      <button class="preset-btn" onclick="applyPreset('C', this)">🚐 一键选 组合C：9人纯中文小团酒店接送（团费 ¥2,156）</button>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <button class="nav-btn active" onclick="switchTab('sec-north', this)">🐧 12/19 北线比选（5套）</button>
+    <button class="nav-btn" onclick="switchTab('sec-south', this)">🌋 12/21 南线比选（6套）</button>
+    <button class="nav-btn" onclick="switchTab('sec-transit', this)">🚆 湖岸花园⇄香港机场（去回+末班车）</button>
+    <button class="nav-btn" onclick="toggleShowAll(this)">📋 一屏展开全部对比</button>
+  </div>
+</nav>
+
+<main class="container" id="main-wrap">
+
+  <!-- ==================== TAB 1: NORTH LINE ==================== -->
+  <section id="sec-north" class="section-view active">
+    <div class="sec-head">
+      <div>
+        <h2>🐧 12/19（周六）札幌北线：旭山动物园 / 美瑛 / 精灵露台 — 多团多套餐横评</h2>
+        <p class="sec-sub">已按你们「住薄野 LiVEMAX + 爱狂拍 + 不骑双人摩托 + 控预算」精准核对每一站停留分钟数与隐藏成本。</p>
+      </div>
+    </div>
+
+    <div class="criteria-grid">
+      <div class="criteria-card"><strong>① 停留时间够不够拍</strong><span>动物园 &lt;90分太赶；圣诞树 20分比 10分从容一倍；精灵露台 40分刚好卡蓝调</span></div>
+      <div class="criteria-card"><strong>② 避开雪地摩托干等</strong><span>不骑摩托的话，四季彩/雪乐园 60-70分只能在雪地逛；「地标打卡」全程纯景点</span></div>
+      <div class="criteria-card"><strong>③ 门票算进总价</strong><span>225414 小团 ¥518 不含 ¥1,000 日元门票，真实到手价是 ¥560/人</span></div>
+      <div class="criteria-card"><strong>④ 集合点离酒店近</strong><span>大通 31 号口 / 电视塔都在薄野北 1 站地铁，比 JR 札幌北口多睡 15 分钟</span></div>
+      <div class="criteria-card"><strong>⑤ 半价羊毛真能省</strong><span>111119 与 15633 都有 12/19 半价 ¥267，2人省 ¥212，代价是少去白须瀑布</span></div>
+    </div>
+
+    <div class="filter-bar" id="north-filters">
+      <button class="f-btn active" onclick="filterCards('north', 'all', this)">全部方案 (5)</button>
+      <button class="f-btn" onclick="filterCards('north', 'rec', this)">🏆 规划师首推 (2)</button>
+      <button class="f-btn" onclick="filterCards('north', 'deal', this)">🔥 5折半价 ¥267 (2)</button>
+      <button class="f-btn" onclick="filterCards('north', 'fall', this)">💧 含白须瀑布 (3)</button>
+      <button class="f-btn" onclick="filterCards('north', 'small', this)">🚐 9人小团 (1)</button>
+    </div>
+
+    <div class="tour-grid" id="north-grid">
+
+      <!-- N1: 111119 地标打卡 -->
+      <article class="tour-card selected" data-group="north" data-id="n-111119-landmark" data-tags="rec fall">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-crown">🏆 狂拍全地标性价比王</span>
+              <span class="badge b-pine">含动物园门票</span>
+              <span class="badge b-harbor">无摩托场干等</span>
+            </div>
+            <h3 class="tour-title">111119【地标打卡】动物园 &amp; 圣诞树 &amp; 白须瀑布 &amp; 精灵露台</h3>
+            <div class="tour-sub">运营商：Phoenix Japan · ★4.8（4,000+ 评价 / 4万+ 人参加）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥373</div>
+            <div class="price-note">/人（2人 ¥746）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>5 站（四大网红全齐）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>✅含动物园门票 · ❌不含餐</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>大巴拼团（&lt;12人小车仅司机）</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 / 韩 导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 190 分钟）</span><span>不进摩托场！</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-zoo" style="width:53%">动物园 100m</div>
+            <div class="dur-seg s-tree" style="width:11%">圣诞树20m</div>
+            <div class="dur-seg s-fall" style="width:11%">白须20m</div>
+            <div class="dur-seg s-other" style="width:5%">休10</div>
+            <div class="dur-seg s-ningle" style="width:20%">精灵露台 40m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 旭山动物园 100分（企鹅漫步）</li>
+            <li class="hl">② 网红圣诞树 20分（比半价版多10分）</li>
+            <li class="hl">③ 白须瀑布 20分（翡翠蓝冰河）</li>
+            <li>④ HERB GARDEN 休息站 10分</li>
+            <li class="hl">⑤ 森林精灵露台 40分（蓝调亮灯）</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:30 <strong>大通站 31 号口</strong>（距薄野酒店 1 站地铁！）/ 07:40 JR札幌北口 → <strong>18:00 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>4万人老牌爆款，企鹅+圣诞树+白须+精灵露台一次打完不绕弯，导游沟通顺畅。</div>
+          <div><span class="con">真实槽点：</span>动物园 100 分钟含吃午饭要抓紧；遇精灵露台管制会改白金青池 20 分钟。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('north','n-111119-landmark')">✓ 已选此北线</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/111119-shikisai-hill-shirogane-blue-pond-farm-tomita-tour-from-sapporo/" target="_blank" rel="noopener">去 Klook 下单 →</a>
+        </div>
+      </article>
+
+      <!-- N2: 111119 半价雪地嬉游 -->
+      <article class="tour-card" data-group="north" data-id="n-111119-half" data-tags="rec deal">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-deal">🔥 5折半价极致省钱王</span>
+              <span class="badge b-pine">含动物园门票</span>
+              <span class="badge b-amber">2人立省 ¥212</span>
+            </div>
+            <h3 class="tour-title">111119【半价优惠·雪地嬉游】动物园 &amp; 四季彩玩雪 &amp; 圣诞树 &amp; 精灵露台</h3>
+            <div class="tour-sub">同属 111119 爆款链接 · 12/19 有 5 折特价库存（单笔限10人）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥267</div>
+            <div class="price-note">/人（2人仅 ¥534）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>4 站（⚠️无白须瀑布）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>✅含动物园门票 · ❌不含餐/摩托</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>大巴拼团（&lt;12人小车仅司机）</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 / 韩 导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 210 分钟）</span><span>精灵露台比15633多10分</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-zoo" style="width:48%">动物园 100m</div>
+            <div class="dur-seg s-snow" style="width:28%">四季彩之丘 60m</div>
+            <div class="dur-seg s-tree" style="width:5%">树10</div>
+            <div class="dur-seg s-ningle" style="width:19%">精灵露台 40m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 旭山动物园 100分</li>
+            <li>② 四季彩之丘 60分（辽阔雪原，可自费摩托或免费玩雪）</li>
+            <li class="warn">③ 网红圣诞树 仅10分</li>
+            <li class="hl">④ 森林精灵露台 40分</li>
+            <li class="warn">⚠️ 不含白须瀑布</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:30 <strong>大通站 31 号口</strong> / 07:40 JR札幌北口 → <strong>18:00 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>含门票才 ¥267 性价比炸裂！扣除 ¥42 动物园门票后全天包车仅 ¥225/人。</div>
+          <div><span class="con">取舍权衡：</span>少了白须瀑布、圣诞树仅 10 分钟；如果不骑雪地摩托，四季彩之丘 60 分钟就是免费拍雪原。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('north','n-111119-half')">选此北线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/111119-shikisai-hill-shirogane-blue-pond-farm-tomita-tour-from-sapporo/" target="_blank" rel="noopener">去 Klook 抢半价 →</a>
+        </div>
+      </article>
+
+      <!-- N3: 15633 半价趣玩 -->
+      <article class="tour-card" data-group="north" data-id="n-15633-half" data-tags="deal">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-deal">🔥 5折半价（最少2人）</span>
+              <span class="badge b-harbor">电视塔 1F 室内集合</span>
+              <span class="badge b-gray">8万+销量王</span>
+            </div>
+            <h3 class="tour-title">15633【半价冬季趣玩】动物园 &amp; 雪乐园 &amp; 精灵露台（送纪念品）</h3>
+            <div class="tour-sub">运营商：东瀛假日 EasyGO · ★4.6（5,900+ 评价 / 8万+ 人）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥267</div>
+            <div class="price-note">/人（2人仅 ¥534）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>4 站（⚠️无白须瀑布）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>✅含动物园门票+原创纪念品</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>大巴拼团（小车时仅司机）</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 / 日 三语导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 210 分钟）</span><span>注：经典版半价已售罄</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-zoo" style="width:48%">动物园 100m</div>
+            <div class="dur-seg s-tree" style="width:5%">树10</div>
+            <div class="dur-seg s-snow" style="width:33%">四季彩/牧场 70m</div>
+            <div class="dur-seg s-ningle" style="width:14%">露台30m</div>
+          </div>
+          <ul class="stops-list">
+            <li>① 旭山动物园 100分</li>
+            <li class="warn">② 圣诞树 10分</li>
+            <li>③ 四季彩之丘/千代田牧场 70分</li>
+            <li>④ 精灵露台 30分（比111119少10分）</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:50 <strong>札幌电视塔 1F 室内大厅</strong>（不用站路边吹寒风！）→ <strong>18:50 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>室内暖气等车很加分，07:50 集合比 111119 晚起 20 分钟，三语导游成熟。</div>
+          <div><span class="con">真实槽点：</span>评分 4.6 略低于 111119(4.8)；精灵露台仅 30 分且部分评价提到遇限流易直接取消。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('north','n-15633-half')">选此北线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/15633-asahiyama-zoo-shirogane-pond-tour-sapporo/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+      <!-- N4: 118351 人气必玩 -->
+      <article class="tour-card" data-group="north" data-id="n-118351" data-tags="fall">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-pine">⭐ 5.0 满分新锐</span>
+              <span class="badge b-harbor">动物园停留 120分 最长!</span>
+              <span class="badge b-pine">含动物园门票</span>
+            </div>
+            <h3 class="tour-title">118351【人气必玩】旭山动物园 2 小时 &amp; 白须瀑布 &amp; 青池 &amp; 精灵露台</h3>
+            <div class="tour-sub">运营商：株式会社 JRT · ★5.0（76 评价 / 600+ 人 · 最少4人成团）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥373</div>
+            <div class="price-note">/人（2人 ¥746）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>5 站（⚠️不去网红圣诞树）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>✅含动物园门票 · ❌不可带大箱</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>1–49人大巴为主</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 现场导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 190 分钟）</span><span>动物园党最爱！</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-zoo" style="width:63%">旭山动物园 120m（2小时!）</div>
+            <div class="dur-seg s-fall" style="width:11%">白须20</div>
+            <div class="dur-seg s-pond" style="width:11%">青池20</div>
+            <div class="dur-seg s-ningle" style="width:15%">露台30m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 旭山动物园 120分（能从容吃午饭+逛全馆）</li>
+            <li>② Ken&amp;Mary之树（车览）</li>
+            <li class="hl">③ 白须瀑布 20分</li>
+            <li>④ 白金青池 20分（⚠️12月白天结冰白雪覆盖）</li>
+            <li>⑤ 精灵露台 30分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:50 <strong>大通站 31 号口</strong> / 08:00 JR札幌北口 → <strong>18:30–18:50 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>动物园整整 2 小时全网最长！12月新评清一色 5 分夸导游（芳姐/Mila等）极细致。</div>
+          <div><span class="con">真实槽点：</span>少了最出片的「网红圣诞树」；12月评论提醒白天青池已结冰，远不如圣诞树出片。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('north','n-118351')">选此北线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/118351-hokkaido-exquisite-small-group-day-trip-lunch-melon-pickable/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+      <!-- N5: 225414 9人小团 -->
+      <article class="tour-card" data-group="north" data-id="n-225414" data-tags="small fall">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-plum">🚐 1–9人精品小团</span>
+              <span class="badge b-pine">3km 酒店上门接送</span>
+              <span class="badge b-amber">⚠️ 不含门票 &amp; 无导游</span>
+            </div>
+            <h3 class="tour-title">225414【9人小团+酒店接送】动物园 &amp; 圣诞树 &amp; 白须 &amp; 精灵露台</h3>
+            <div class="tour-sub">运营商：Phoenix Japan · ★5.0（15 评价 / 100+ 人）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥518</div>
+            <div class="price-note">/人（不含票）</div>
+            <div class="price-eff">含票实付 ¥560/人</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>5 站（同 111119 地标线）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>❌<strong>不含门票</strong>(现付¥1,000日元)</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span><strong>纯小团 1–9 人</strong>商务车</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中文司机基础协助（⚠️无专职导游）</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（同 111119 地标线 · 节奏更灵活）</span><span>无需等40人</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-zoo" style="width:53%">动物园 100m</div>
+            <div class="dur-seg s-tree" style="width:11%">圣诞树20m</div>
+            <div class="dur-seg s-fall" style="width:11%">白须20m</div>
+            <div class="dur-seg s-other" style="width:5%">休10</div>
+            <div class="dur-seg s-ningle" style="width:20%">精灵露台 40m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 旭山动物园 100分</li>
+            <li class="hl">② 网红圣诞树 20分</li>
+            <li class="hl">③ 白须瀑布 20分</li>
+            <li>④ 花园休息站 10分</li>
+            <li class="hl">⑤ 精灵露台 40分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:20–08:00 <strong>札幌站 3km 内酒店上门接</strong>（薄野 LiVEMAX 约 1.8km 覆盖！）→ <strong>18:00 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>近期 15 条全 5.0 满分！车宽敞、上下车快不等人，司机可按天气光线微调拍照节奏。</div>
+          <div><span class="con">成本提醒：</span>加完门票 2 人实付 ¥1,120，比 111119【地标打卡】贵 ¥374，比半价版贵 ¥586，且无深度讲解。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('north','n-225414')">选此北线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/225414-sapporo-asahiyama-zoo-shirasu-waterfall-full-day-small-group-tour/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: SOUTH LINE ==================== -->
+  <section id="sec-south" class="section-view">
+    <div class="sec-head">
+      <div>
+        <h2>🌋 12/21（周一）札幌南线：登别地狱谷 / 洞爷湖 / 有珠山 / 京极名水 — 多团横评</h2>
+        <p class="sec-sub">南线核心抉择只有 1 个：<strong>「含热海鲜饭+京极名水公园」</strong>（178506）vs <strong>「上午逛地狱谷好光线+有珠山 100 分钟不赶」</strong>（135122 / 180932）。</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="south-filters">
+      <button class="f-btn active" onclick="filterCards('south', 'all', this)">全部方案 (6)</button>
+      <button class="f-btn" onclick="filterCards('south', 'rec', this)">🏆 规划师首推 (2)</button>
+      <button class="f-btn" onclick="filterCards('south', 'lunch', this)">🍜 含热午餐 (1)</button>
+      <button class="f-btn" onclick="filterCards('south', 'small', this)">🚐 9人小团 (1)</button>
+      <button class="f-btn" onclick="filterCards('south', 'avoid', this)">🚫 排雷/售罄 (2)</button>
+    </div>
+
+    <div class="tour-grid" id="south-grid">
+
+      <!-- S1: 178506 含午餐 -->
+      <article class="tour-card selected" data-group="south" data-id="s-178506-lunch" data-tags="rec lunch">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-crown">🏆 吃玩全览性价比王</span>
+              <span class="badge b-pine">+¥30 含扇贝热釜饭!</span>
+              <span class="badge b-harbor">独家京极名水公园</span>
+            </div>
+            <h3 class="tour-title">178506【11月-3月含午餐版】京极名水 + 洞爷湖 + 有珠山 + 登别地狱谷</h3>
+            <div class="tour-sub">运营商：日本 JC Group · ★4.9（194 评价 / 2K+ 人）· 另有不含餐版 ¥352</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥382</div>
+            <div class="price-note">/人（2人 ¥764）</div>
+            <div class="price-eff">仅比无餐多¥30含热海鲜饭!</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span><strong>7 站（全网最全）</strong></span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>✅<strong>含壹番馆热扇贝饭</strong> · ❌缆车自费¥2,000日元</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>拼团大巴 / 中巴</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span><strong>四语导游</strong>（普通话/粤语/英/日）</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（含餐总停留 ~285 分钟）</span><span>最早 17:30 回大通!</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-other" style="width:5%">峠15</div>
+            <div class="dur-seg s-snow" style="width:25%">喜茂别雪 70m</div>
+            <div class="dur-seg s-kyo" style="width:12%">京极35m</div>
+            <div class="dur-seg s-toya" style="width:11%">洞爷30</div>
+            <div class="dur-seg s-lunch" style="width:11%">饭30</div>
+            <div class="dur-seg s-usu" style="width:22%">有珠山 65m</div>
+            <div class="dur-seg s-hell" style="width:14%">地狱谷40</div>
+          </div>
+          <ul class="stops-list">
+            <li>① 中山峠 15分</li>
+            <li>② 喜茂别雪世界 70分（不骑摩托可免费拍雪）</li>
+            <li class="hl">③ 京极名水公园 35分（雪桥+羊蹄山！）</li>
+            <li>④ 洞爷湖展望台 30分</li>
+            <li class="hl">⑤ 壹番馆扇贝四吃+热釜饭 30分（护胃！）</li>
+            <li class="warn">⑥ 有珠山缆车/昭和新山 60–70分（不含餐版100分）</li>
+            <li>⑦ 登别地狱谷 40分（傍晚偏暗）</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:40 <strong>札幌市民 Hall</strong>（大通31号口旁，薄野 1 站）→ <strong>17:30 最早散团</strong>（方便吃鸡白汤+逛狸小路）</div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>加 ¥30 吃热腾腾的扇贝四吃+蒸釜饭极划算且暖胃，四语导游会主动帮每位团员拍照！</div>
+          <div><span class="con">真实短板：</span>含餐后留给有珠山缆车仅 60–70 分（够坐但吃完要快步去排缆车、别去熊牧场）；最后到地狱谷天色微暗。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('south','s-178506-lunch')">✓ 已选此南线</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/178506-hokkaido-snow-world-noboribetsu-lake-toya-jigokudani-day-tour/" target="_blank" rel="noopener">去 Klook 下单 →</a>
+        </div>
+      </article>
+
+      <!-- S2: 135122 冬季限定 -->
+      <article class="tour-card" data-group="south" data-id="s-135122" data-tags="rec">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-crown">☀️ 拍照光线+有珠山最从容王</span>
+              <span class="badge b-pine">上午逛地狱谷不天黑</span>
+              <span class="badge b-harbor">有珠山 100分!</span>
+            </div>
+            <h3 class="tour-title">135122【冬季限定 12月-3月】登别地狱谷 + 有珠山 100分 + 牧场 + 洞爷湖</h3>
+            <div class="tour-sub">运营商：Phoenix Japan · ★4.8（2,500+ 评价 / 2万+ 主力爆款）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥352</div>
+            <div class="price-note">/人（2人 ¥704）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>6 站（含 Lake Hill 雪景牧场）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>❌不含餐 · ❌缆车自费¥2,000日元</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>大巴拼团（&lt;12人小车仅司机）</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 导游（&lt;12人仅司机）</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 260 分钟）</span><span>黄金逆向顺游！</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-hell" style="width:15%">上午地狱谷40</div>
+            <div class="dur-seg s-usu" style="width:39%">有珠山/昭和新山+午饭 100m</div>
+            <div class="dur-seg s-toya" style="width:8%">湖20</div>
+            <div class="dur-seg s-kyo" style="width:8%">牧场20</div>
+            <div class="dur-seg s-toya" style="width:8%">望20</div>
+            <div class="dur-seg s-snow" style="width:22%">雪世界 60m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 09:50 登别地狱谷 40分（上午阳光拍白烟绝美！）</li>
+            <li class="hl">② 昭和新山/有珠山缆车 100分（最不赶+顺便吃午饭）</li>
+            <li>③ 洞爷湖畔 20分</li>
+            <li class="hl">④ Lake Hill 牧场 20分（羊蹄山雪原）</li>
+            <li>⑤ 洞爷湖展望台 20分</li>
+            <li>⑥ Snow World Toya 60分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:50 <strong>大通站 31 号口</strong> / 07:40 JR札幌北口 → <strong>18:00 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>2.5K 评价超稳！上午拍地狱谷光线完胜下午团，有珠山给足 100 分钟完全不用一路狂奔。</div>
+          <div><span class="con">真实取舍：</span>不含午餐（在昭和新山/有珠山脚下自理热拉面/乌冬约 ¥1,100 日元），且不含京极名水公园。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('south','s-135122')">选此南线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/135122-hokkaido-tobe-toya-lake-one-day-tour-of-toya-lake-tobe-hell-vall/" target="_blank" rel="noopener">去 Klook 下单 →</a>
+        </div>
+      </article>
+
+      <!-- S3: 59789 含奥莱 -->
+      <article class="tour-card" data-group="south" data-id="s-59789" data-tags="">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-plum">🛍️ 唯一含三井奥莱 80分</span>
+              <span class="badge b-harbor">08:40 晚集合+室内暖气</span>
+            </div>
+            <h3 class="tour-title">59789【冬季一日游】洞爷湖 + 有珠山 + 登别地狱谷 + 北广岛三井奥莱</h3>
+            <div class="tour-sub">运营商：东瀛假日 EasyGO · ★4.8（1,800+ 评价 / 2万+ 人 · 半价12月已售罄）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥352</div>
+            <div class="price-note">/人（2人 ¥704）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>6 站（末站换成了奥莱）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>❌不含餐 · ❌缆车/熊牧场自费</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>大巴拼团</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 / 日 三语导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（含奥莱 265 分钟）</span><span>起得最晚 08:40!</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-other" style="width:6%">峠15</div>
+            <div class="dur-seg s-toya" style="width:9%">筒仓25</div>
+            <div class="dur-seg s-usu" style="width:26%">洞爷or有珠 70m</div>
+            <div class="dur-seg s-snow" style="width:15%">昭和40</div>
+            <div class="dur-seg s-hell" style="width:13%">地狱35</div>
+            <div class="dur-seg s-outlet" style="width:31%">三井奥特莱斯 80m</div>
+          </div>
+          <ul class="stops-list">
+            <li>① 中山峠 15分</li>
+            <li>② 筒仓展望台 25分</li>
+            <li>③ 二选一：洞爷湖畔 OR 有珠山 70分</li>
+            <li>④ 昭和新山 40分</li>
+            <li>⑤ 地狱谷 35分</li>
+            <li class="hl">⑥ 北广岛三井奥莱 80分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong><strong>08:40 札幌电视塔 1F 室内</strong>（可多睡 1 小时！）→ <strong>18:20 散团</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>08:40 集合全网最轻松，不用早起冻着等车；想顺便在奥莱淘羽绒服/运动鞋的话很值。</div>
+          <div><span class="con">真实短板：</span>如果你们预算控得紧、不买奥莱衣服，末尾 80 分钟纯逛商场比较浪费。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('south','s-59789')">选此南线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/59789-noboribetsu-lake-toya-lake-shikotsu-tour-sapporo-join-day-tour/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+      <!-- S4: 180932 9人纯中文小团 -->
+      <article class="tour-card" data-group="south" data-id="s-180932-small" data-tags="small">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-plum">🚐 4–9人纯中文小团</span>
+              <span class="badge b-pine">可选薄野酒店接送</span>
+              <span class="badge b-harbor">上午地狱谷+有珠100分</span>
+            </div>
+            <h3 class="tour-title">180932【9人纯中文小团】登别地狱谷 + 有珠山 100分 + 洞爷湖</h3>
+            <div class="tour-sub">运营商：(株)雲鶴 · ★4.9（36 评价 / 400+ 人 · 近期全 5.0 满分）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥518</div>
+            <div class="price-note">酒店接送 /人</div>
+            <div class="price-eff">定点集合仅 ¥466/人</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>5 站（黄金逆向顺序）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>❌不含餐/缆车 · ✅含酒店接送</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span><strong>4–9 人小车</strong>（最少4人成团）</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span><strong>纯中文司导</strong>（司机兼导游）</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（总纯游玩 240 分钟）</span><span>⚠️别误选支笏湖冰涛节版!</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-hell" style="width:17%">上午地狱40</div>
+            <div class="dur-seg s-usu" style="width:42%">有珠山/昭和新山+午饭 100m</div>
+            <div class="dur-seg s-toya" style="width:8%">湖20</div>
+            <div class="dur-seg s-toya" style="width:8%">塞露20</div>
+            <div class="dur-seg s-snow" style="width:25%">雪世界 60m</div>
+          </div>
+          <ul class="stops-list">
+            <li class="hl">① 上午登别地狱谷 40分</li>
+            <li class="hl">② 昭和新山/有珠山+午饭 100分</li>
+            <li>③ 洞爷湖 20分</li>
+            <li>④ 塞露展望台 20分</li>
+            <li>⑤ Snow World Toya 60分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong><strong>08:00–08:30 薄野酒店门口接送</strong>（选 ¥466 为札幌站北口全家集合）→ <strong>18:00–18:30 送回</strong></div>
+
+        <div class="review-box">
+          <div><span class="pro">好评亮点：</span>效率极高不等人，纯中文无语言隔阂，睡到 08:00 在酒店大堂等车最舒服！</div>
+          <div><span class="con">避坑提醒：</span>同链接里的「支笏湖冰涛节 9人小团 ¥518」<strong>千万别选</strong>（12/21 冰涛节还没开且砍掉了昭和新山/有珠山）。</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('south','s-180932-small')">选此南线对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/180932-hokkaido-noboribetsu-lake-toya-one-day-tour-chinese-english-sevice/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+      <!-- S5: 125019 排雷 -->
+      <article class="tour-card warn-card" data-group="south" data-id="s-125019" data-tags="avoid">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-crown">🚫 规划师排雷（慎选）</span>
+              <span class="badge b-amber">有珠山仅 30分坐不成缆车!</span>
+            </div>
+            <h3 class="tour-title">125019【D套餐】支笏湖 + 登别地狱谷 + 昭和新山 + 洞爷湖</h3>
+            <div class="tour-sub">运营商：童鑫国际 · ★4.7（277 评价 / 4K+ 人）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main">¥352</div>
+            <div class="price-note">/人（2人 ¥704）</div>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-item"><strong>(a) 景点数：</strong><span>5 站（硬塞支笏湖拉长车程）</span></div>
+          <div class="dim-item"><strong>(b) 门票/餐：</strong><span>❌全不含</span></div>
+          <div class="dim-item"><strong>(d) 团型规模：</strong><span>拼团大巴 / 面包车</span></div>
+          <div class="dim-item"><strong>(e) 导游语言：</strong><span>中 / 英 / 日 导游</span></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⏱️ 各景点停留分配（冬季硬压缩核心景点！）</span><span>⚠️ 坐不了有珠山缆车</span></div>
+          <div class="dur-bar">
+            <div class="dur-seg s-pond" style="width:12%">支笏30</div>
+            <div class="dur-seg s-hell" style="width:12%">地狱30</div>
+            <div class="dur-seg s-usu" style="width:12%">有珠30!</div>
+            <div class="dur-seg s-toya" style="width:32%">洞爷湖温泉街 75m</div>
+            <div class="dur-seg s-snow" style="width:32%">展望台+雪摩托 80m</div>
+          </div>
+          <ul class="stops-list">
+            <li>① 支笏湖 30分</li>
+            <li class="warn">② 地狱谷 仅30分</li>
+            <li class="warn">③ 昭和新山/有珠山 冬季仅30分（来不及坐缆车！）</li>
+            <li>④ 洞爷湖温泉街 75分</li>
+            <li>⑤ 筒仓展望台+雪摩托 80分</li>
+          </ul>
+        </div>
+
+        <div class="meet-line">📍 <strong>集合：</strong>07:50 大通 31 号口 → 17:30–18:00 散团</div>
+
+        <div class="review-box">
+          <div><span class="con">为什么排雷：</span>硬塞支笏湖后，地狱谷和昭和新山全被压到 30 分钟，连排队坐有珠山缆车都来不及，把大把时间花在雪地摩托场，性价比远不如 178506 和 135122！</div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-select" onclick="selectTour('south','s-125019')">仍要选此对比</button>
+          <a class="btn-klook" href="https://www.klook.cn/zh-CN/activity/125019-hokkaido-noboribetsu-lake-toya-niseko-one-day-tour/" target="_blank" rel="noopener">去 Klook 查看 →</a>
+        </div>
+      </article>
+
+      <!-- S6: 196985 已售罄 -->
+      <article class="tour-card soldout-card" data-group="south" data-id="s-196985" data-tags="avoid">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge b-gray">⛔ 12月21日已售罄/无余位</span>
+              <span class="badge b-plum">小团含头大佛</span>
+            </div>
+            <h3 class="tour-title">196985【小团接送】头大佛 + 羊蹄山 + 洞爷湖 + 登别地狱谷</h3>
+            <div class="tour-sub">运营商：株式会社 本吉 · ★4.9（120 评价 / 1K+ 人）</div>
+          </div>
+          <div class="price-box">
+            <div class="price-main" style="color:#6C7F94;">¥410</div>
+            <div class="price-note">12/21 无余位</div>
+          </div>
+        </div>
+        <div class="review-box">
+          <div><span class="con">实测库存：</span>2026-12-21 已不可订（仅 12/19、12/22 有位，且最少 6 人成团，不含头大佛门票）。已直接帮你们排除，省去点进去白看的时间。</div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-klook" style="width:100%;background:#6C7F94;border-color:#6C7F94;" href="https://www.klook.cn/zh-CN/activity/196985-mt-yotei-lake-toya-noboribetsu-day-tour-pickup/" target="_blank" rel="noopener">仅查看原页面 →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: TRANSIT ==================== -->
+  <section id="sec-transit" class="section-view">
+    <div class="sec-head">
+      <div>
+        <h2>🚆 东莞松山湖「湖岸花园」⇄ 碧头 ⇄ 深圳湾口岸 ⇄ B3X+A36 ⇄ 香港机场</h2>
+        <p class="sec-sub">已实测核对 B3X + A36 同站换乘点（红桥）、全段实时票价、香港 400 港币退税资格，以及 12/22 夜间 13 号线末班车卡点解法！</p>
+      </div>
+    </div>
+
+    <div class="transit-grid">
+      <!-- Outbound -->
+      <div class="transit-card">
+        <h3>🛫 去程安排（12/16 周三 · UO650 14:00 起飞）</h3>
+        <div class="t-kpi-row">
+          <div class="t-kpi warn"><small>最晚到深圳湾口岸</small><strong>10:15（稳妥 09:45）</strong></div>
+          <div class="t-kpi"><small>湖岸花园出发</small><strong>07:45 打车</strong></div>
+          <div class="t-kpi good"><small>2人去程总费用</small><strong>¥166 – ¥196</strong></div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-step">
+            <div class="tl-time">07:45 – 08:30（45–55分）</div>
+            <div class="tl-title">松山湖「湖岸花园」→ 深圳地铁 11 号线「碧头站」</div>
+            <div class="tl-desc">滴滴快车/网约车跨市约 25–32 km（经大岭山/长安进松岗，07:45 出发防早高峰拥堵）。</div>
+            <span class="tl-cost">约 ¥80 – ¥110 / 车（2人共摊）</span>
+          </div>
+          <div class="tl-step">
+            <div class="tl-time">08:35 – 09:45（65–70分）</div>
+            <div class="tl-title">11 号线碧头站 → 后海站换乘 13 号线 → 深圳湾口岸站</div>
+            <div class="tl-desc">普通车厢 ¥9/人（深圳通 9.5 折；别误进商务车厢会贵 2–3 倍），后海站站内换乘 13 号线坐 2 站直达口岸。</div>
+            <span class="tl-cost">¥18（¥9 × 2 人）</span>
+          </div>
+          <div class="tl-step good">
+            <div class="tl-time">09:45 – 10:10（20–25分）</div>
+            <div class="tl-title">深圳湾口岸过关（一地两检）</div>
+            <div class="tl-desc">稳妥 09:45–10:00 到达，<strong>最晚不要超过 10:15 到口岸</strong>。保留好口岸/巴士乘车证明用于退香港离境税。</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-time">10:10 – 10:25（10–15分）</div>
+            <div class="tl-title">城巴 B3X（深圳湾口岸 → 「红桥，屯门公路」站下车）</div>
+            <div class="tl-desc"><strong>核心细节：B3X 坐 1 站就在「红桥」下车！</strong>不要坐去屯门市中心，红桥是 B3X 与 A36 的黄金同站交汇点。</div>
+            <span class="tl-cost">33 港币（16.5×2 ≈ ¥31）</span>
+          </div>
+          <div class="tl-step">
+            <div class="tl-time">10:30 – 11:15（35–45分）</div>
+            <div class="tl-title">红桥同站换乘龙运 A36 → 香港国际机场客运大楼</div>
+            <div class="tl-desc">经屯门赤鱲角隧道 + 港珠澳大桥口岸直达机场；B3X(城巴) 与 A36(龙运) 跨公司无 6 港币减免，直接刷八达通/支付宝乘车码/Visa 拍卡。</div>
+            <span class="tl-cost">39.6 港币（19.8×2 ≈ ¥37）</span>
+          </div>
+          <div class="tl-step good">
+            <div class="tl-time">11:15 – 11:30 抵机场 · 领 400 港币退税！</div>
+            <div class="tl-title">办托运 → 过安检进禁区 → 线上退离境税（200 港币×2）</div>
+            <div class="tl-desc">2025.10 起陆路经深圳湾当天飞离<strong>符合免税退税资格</strong>！进禁区后用手机登录 <a href="https://www.apdtrefund.hk/" target="_blank" rel="noopener">apdtrefund.hk</a> 人脸识别提交，可退至微信/支付宝/信用卡。</div>
+          </div>
+        </div>
+
+        <div class="alert-box alert-good">
+          <strong>💰 省钱账：</strong>原计划跨境直通巴 2 人 ¥360 → 新路线仅 <strong>¥166 – ¥196</strong>，去程直接净省约 <strong>¥180</strong>！
+        </div>
+      </div>
+
+      <!-- Return -->
+      <div class="transit-card">
+        <h3>🛬 回程安排（12/22 周二 · HX691 20:40 落地香港 T1）</h3>
+        <div class="t-kpi-row">
+          <div class="t-kpi warn"><small>B3X 红桥末班</small><strong>约 23:10</strong></div>
+          <div class="t-kpi warn"><small>13号线口岸末班</small><strong>🚨 23:00!</strong></div>
+          <div class="t-kpi good"><small>11号线后海末班</small><strong>23:42（救命车）</strong></div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-step">
+            <div class="tl-time">20:40 – 21:40（约 50–60分）</div>
+            <div class="tl-title">香港 T1 落地 → 入境取托运行李</div>
+            <div class="tl-desc">顺利约 21:35–21:45 走出抵达大厅，直奔机场地面运输中心巴士总站。</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-time">21:50 – 22:30（35–40分）</div>
+            <div class="tl-title">龙运 A36（机场总站 → 红桥下车）</div>
+            <div class="tl-desc">A36 机场尾班车 <strong>00:00</strong>，班次充裕不用慌。</div>
+            <span class="tl-cost">39.6 港币（19.8×2 ≈ ¥37）</span>
+          </div>
+          <div class="tl-step danger">
+            <div class="tl-time">22:35 – 22:50（10–15分 · 🚨 卡点 1）</div>
+            <div class="tl-title">红桥同站换 B3X → 深圳湾口岸（口岸 24:00 关闸）</div>
+            <div class="tl-desc">B3X 屯门市中心尾班 <strong>23:05</strong>（过红桥约 <strong>23:10</strong>）。若航班延误超 45 分钟错过 B3X，直接红桥打红的士冲口岸（12 分约 95–110 港币）。</div>
+            <span class="tl-cost">33 港币（16.5×2 ≈ ¥31）</span>
+          </div>
+          <div class="tl-step danger">
+            <div class="tl-time">22:55 – 23:20 走出深圳湾口岸（🚨 卡点 2：最大坑！）</div>
+            <div class="tl-title">12/22 周二工作日，13 号线深圳湾口岸站常态末班仅 23:00！</div>
+            <div class="tl-desc"><strong>省百元神操作：</strong>如果过完关已过 23:00，<strong>别直接打车回松山湖（要 ¥190+）</strong>！只需在口岸打车 8 分钟去 <strong>11 号线「后海站」（约 ¥18）</strong>，无缝衔接 <strong>23:42 往碧头的 11 号线末班车</strong>！</div>
+            <span class="tl-cost">口岸→后海打车 ¥18 + 地铁 ¥18 + 碧头夜打车 ¥90–115</span>
+          </div>
+        </div>
+
+        <strong style="font-size:13px;display:block;margin-bottom:4px;">👇 点击切换 3 种回程实付场景（同步联动底部总账）：</strong>
+        <div class="ret-selector" id="ret-selector">
+          <button class="ret-opt" onclick="selectReturn('A', this)">
+            <strong>A. 极速赶上 23:00 13号线</strong>
+            <span>¥188（176–201）</span>
+            <small>零额外接驳费，理想情况</small>
+          </button>
+          <button class="ret-opt active" onclick="selectReturn('B', this)">
+            <strong>B. 打车后海赶 23:42 11号线</strong>
+            <span>¥206（194–219）</span>
+            <small>⭐ 最可能实付！省 ¥100+</small>
+          </button>
+          <button class="ret-opt" onclick="selectReturn('C', this)">
+            <strong>C. 航班大延误直打车回莞</strong>
+            <span>¥280（260–300）</span>
+            <small>错过 23:42 后保底方案</small>
+          </button>
+        </div>
+
+        <div class="alert-box alert-danger">
+          <strong>📊 往返总省钱对比：</strong>原预算往返 ¥840（去程跨境巴 ¥360 + 回程拼车/滴滴 ¥480）→ 新路线按最可能方案 B 往返仅约 <strong>¥386</strong>，<strong>净省约 ¥454 人民币！</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Comparison Matrix Table -->
+    <div class="card-box">
+      <h3>📋 松山湖「湖岸花园」⇄ 香港机场 新旧交通费用总对照表（2 人合计）</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>行程段</th>
+            <th>原方案（跨境直通巴 / 拼车）</th>
+            <th>你们新方案（碧头+深圳湾+B3X+A36）</th>
+            <th>2人差价（省下的钱）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12/16 去程</strong></td>
+            <td>跨境直通巴 ¥360</td>
+            <td>打车碧头(¥95) + 地铁(¥18) + B3X(¥31) + A36(¥37) = <strong>约 ¥181</strong>（¥166–196）</td>
+            <td style="color:var(--pine);font-weight:700;">立省约 ¥179</td>
+          </tr>
+          <tr class="rec-row">
+            <td><strong>12/22 回程（最可能方案 B）</strong></td>
+            <td>机场拼车 ¥300 + 过关滴滴 ¥180 = ¥480</td>
+            <td>A36(¥37) + B3X(¥31) + 口岸打车去后海(¥18) + 11号线(¥18) + 碧头夜打车(¥102) = <strong>约 ¥206</strong>（¥194–219）</td>
+            <td style="color:var(--pine);font-weight:700;">立省约 ¥274</td>
+          </tr>
+          <tr>
+            <td><strong>往返总计</strong></td>
+            <td><strong>¥840</strong></td>
+            <td><strong>约 ¥387</strong>（区间 ¥350 – ¥420）</td>
+            <td style="color:var(--brick);font-weight:800;">净省约 ¥453 人民币！</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- Sticky Live Decision & Cost Bar -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="pick-summary">
+      <div class="pick-chip">北线：<strong id="bar-north">111119 地标打卡（¥746）</strong></div>
+      <div class="pick-chip">南线：<strong id="bar-south">178506 含午餐（¥764）</strong></div>
+      <div class="pick-chip">往返交通：<strong id="bar-transit">¥387（方案B）</strong></div>
+    </div>
+    <div class="total-right">
+      <div class="grand-num">
+        <small id="bar-sub">2人两日团费 ¥1,510 + 深港往返 ¥387</small>
+        <strong id="bar-total">合计 ¥1,897</strong>
+      </div>
+      <button class="copy-btn" onclick="copySelection()">📋 复制已选方案</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制方案到剪贴板！可直接发给对象或回复给我</div>
+
+<script>
+const NORTH_DATA = {
+  'n-111119-landmark': { name: '111119 地标打卡', per: 373, extra: 0, note: '含动物园票' },
+  'n-111119-half':     { name: '111119 半价雪地嬉游', per: 267, extra: 0, note: '5折含动物园票' },
+  'n-15633-half':      { name: '15633 半价冬季趣玩', per: 267, extra: 0, note: '5折+电视塔室内集合' },
+  'n-118351':          { name: '118351 人气必玩(动物园2h)', per: 373, extra: 0, note: '含动物园票' },
+  'n-225414':          { name: '225414 9人小团(酒店接)', per: 518, extra: 42, note: '含现场票¥42/人' },
+};
+const SOUTH_DATA = {
+  's-178506-lunch': { name: '178506 含扇贝午餐', per: 382, note: '含午餐+京极公园' },
+  's-135122':       { name: '135122 冬季限定(有珠100分)', per: 352, note: '上午地狱谷好光线' },
+  's-59789':        { name: '59789 冬季游(含奥莱)', per: 352, note: '08:40晚集合' },
+  's-180932-small': { name: '180932 9人小团(酒店接)', per: 518, note: '纯中文酒店接送' },
+  's-125019':       { name: '125019 D套餐(含支笏湖)', per: 352, note: '注意有珠山仅30分' },
+};
+const RETURN_DATA = {
+  'A': { label: '方案A(赶上13号线)', out: 181, ret: 188 },
+  'B': { label: '方案B(打车后海赶11号线)', out: 181, ret: 206 },
+  'C': { label: '方案C(大延误直打车)', out: 181, ret: 280 },
+};
+
+let pickedNorth = 'n-111119-landmark';
+let pickedSouth = 's-178506-lunch';
+let pickedReturn = 'B';
+
+function switchTab(id, btn) {
+  document.getElementById('main-wrap').classList.remove('show-all');
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleShowAll(btn) {
+  const wrap = document.getElementById('main-wrap');
+  const on = wrap.classList.toggle('show-all');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (on) {
+    btn.classList.add('active');
+  } else {
+    document.querySelector('.nav-btn').classList.add('active');
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-north').classList.add('active');
+  }
+}
+
+function filterCards(group, tag, btn) {
+  const bar = document.getElementById(group + '-filters');
+  bar.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#' + group + '-grid .tour-card').forEach(card => {
+    const tags = (card.dataset.tags || '').split(' ');
+    card.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
+  });
+}
+
+function selectTour(group, id) {
+  if (group === 'north') pickedNorth = id;
+  else pickedSouth = id;
+  document.querySelectorAll('.tour-card[data-group="' + group + '"]').forEach(card => {
+    const isSel = card.dataset.id === id;
+    card.classList.toggle('selected', isSel);
+    const b = card.querySelector('.btn-select');
+    if (b) b.textContent = isSel ? (group === 'north' ? '✓ 已选此北线' : '✓ 已选此南线') : (group === 'north' ? '选此北线对比' : '选此南线对比');
+  });
+  updateBar();
+}
+
+function selectReturn(code, btn) {
+  pickedReturn = code;
+  document.querySelectorAll('#ret-selector .ret-opt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateBar();
+}
+
+function applyPreset(code, btn) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (code === 'A')  { selectTour('north','n-111119-landmark'); selectTour('south','s-178506-lunch'); }
+  if (code === 'A2') { selectTour('north','n-111119-landmark'); selectTour('south','s-135122'); }
+  if (code === 'B')  { selectTour('north','n-111119-half');     selectTour('south','s-135122'); }
+  if (code === 'C')  { selectTour('north','n-225414');          selectTour('south','s-180932-small'); }
+}
+
+function updateBar() {
+  const n = NORTH_DATA[pickedNorth];
+  const s = SOUTH_DATA[pickedSouth];
+  const r = RETURN_DATA[pickedReturn];
+  const n2 = (n.per + n.extra) * 2;
+  const s2 = s.per * 2;
+  const t2 = r.out + r.ret;
+  const tours2 = n2 + s2;
+  const grand = tours2 + t2;
+
+  document.getElementById('bar-north').textContent = n.name + '（¥' + n2.toLocaleString() + '）';
+  document.getElementById('bar-south').textContent = s.name + '（¥' + s2.toLocaleString() + '）';
+  document.getElementById('bar-transit').textContent = '¥' + t2 + '（' + r.label + '）';
+  document.getElementById('bar-sub').textContent = '2人两日团费 ¥' + tours2.toLocaleString() + ' + 深港往返 ¥' + t2 + '（比原交通省¥' + (840 - t2) + '）';
+  document.getElementById('bar-total').textContent = '合计 ¥' + grand.toLocaleString();
+}
+
+function copySelection() {
+  const n = NORTH_DATA[pickedNorth];
+  const s = SOUTH_DATA[pickedSouth];
+  const r = RETURN_DATA[pickedReturn];
+  const n2 = (n.per + n.extra) * 2;
+  const s2 = s.per * 2;
+  const t2 = r.out + r.ret;
+  const txt =
+    '【北海道最终选定方案】\n' +
+    '1. 12/19 北线：' + n.name + '（2人实付 ¥' + n2 + '，' + n.note + '）\n' +
+    '2. 12/21 南线：' + s.name + '（2人 ¥' + s2 + '，' + s.note + '）\n' +
+    '3. 深港往返（湖岸花园⇄碧头⇄深圳湾⇄B3X+A36⇄香港机场）：' + r.label + '，2人约 ¥' + t2 + '\n' +
+    '👉 团费+深港往返合计：¥' + (n2 + s2 + t2) + ' RMB（不含日本自费有珠山缆车约¥167）';
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(showToast).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast();
+}
+function showToast() {
+  const el = document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+updateBar();
+</script>
+</body>
+</html>
