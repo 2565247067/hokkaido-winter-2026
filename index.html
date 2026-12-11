@@ -2258,7 +2258,7 @@ button { font-family: inherit; }
         <div class="ledger-head"><span>🧾 D3 · 12/18 当日两人实付账单明细</span><strong>¥1,464 RMB（¥35,130 JPY）</strong><button type="button" class="ledger-go-btn" onclick="jumpToDayLedger(\'d3\')">去记账核对 →</button></div>
         <table class="mini-table">
           <thead><tr><th>类别</th><th>支出项目</th><th style="text-align:right;">2人金额</th></tr></thead>
-          <tbody><tr><td>餐饮</td><td>Hotel Global View 函馆自助早餐</td><td style="text-align:right;font-weight:700;">免费 ¥0（已含）</td></tr><tr><td>交通</td><td>函馆市电往返五棱郭（¥270×2×2）</td><td style="text-align:right;font-weight:700;">¥1,080 JPY（≈¥45）</td></tr><tr><td>门票/缆车</td><td>五棱郭塔展望台（¥1,200×2）</td><td style="text-align:right;font-weight:700;">¥2,400 JPY（≈¥100）</td></tr><tr><td>餐饮</td><td>爱心「六花亭雪窗(¥1,400) + 朝市ぶっかけ烤鱼(¥2,600) + 美铃咖啡(¥900)」</td><td style="text-align:right;font-weight:700;">¥4,900 JPY（≈¥204）</td></tr><tr><td>购物/杂费</td><td>梅澤工房木雕×2(¥1,920) + Can★Do/DAISO(¥440) + 六花亭胶带(¥450)</td><td style="text-align:right;font-weight:700;">¥2,810 JPY（≈¥117）</td></tr><tr><td>交通</td><td>函馆酒店取 2 大 1 小短途打车至 JR 函馆站（3分钟免拉冰路）</td><td style="text-align:right;font-weight:700;">¥700 JPY（≈¥29）</td></tr><tr><td>交通</td><td>✅ 已购 JR 特急北斗 15 号（15:01→18:47）指定席（¥9,770×2）</td><td style="text-align:right;font-weight:700;">¥19,540 JPY（≈¥814）</td></tr><tr><td>餐饮</td><td>列车热茶轻食(¥1,000) + 19:20 札幌爱心「信玄 1面+1炒饭」(¥1,500)</td><td style="text-align:right;font-weight:700;">¥2,500 JPY（≈¥104）</td></tr><tr><td>交通</td><td>🚨 排雷修正：JR 札幌站→薄野酒店拖 2 大 1 小短途打车</td><td style="text-align:right;font-weight:700;">¥1,200 JPY（≈¥50）</td></tr></tbody>
+          <tbody><tr><td>餐饮</td><td>Hotel Global View 函馆自助早餐</td><td style="text-align:right;font-weight:700;">免费 ¥0（已含）</td></tr><tr><td>交通</td><td>函馆市电往返五棱郭（¥270×2×2）</td><td style="text-align:right;font-weight:700;">¥1,080 JPY（≈¥45）</td></tr><tr><td>门票/缆车</td><td>五棱郭塔展望台（¥1,200×2）</td><td style="text-align:right;font-weight:700;">¥2,400 JPY（≈¥100）</td></tr><tr><td>餐饮</td><td>爱心「六花亭雪窗(¥1,400) + 朝市ぶっかけ烤鱼(¥2,600) + 美铃咖啡(¥900)」</td><td style="text-align:right;font-weight:700;">¥4,900 JPY（≈¥204）</td></tr><tr><td>购物/杂费</td><td>梅澤工房木雕×2(¥1,920) + Can★Do/DAISO(¥440) + 六花亭胶带(¥450)</td><td style="text-align:right;font-weight:700;">¥2,810 JPY（≈¥117）</td></tr><tr><td>交通</td><td>函馆酒店取 2 大 1 小短途打车至 JR 函馆站（3分钟免拉冰路）</td><td style="text-align:right;font-weight:700;">¥700 JPY（≈¥29）</td></tr><tr><td>交通</td><td>✅ 已购 JR 特急北斗 15 号（15:01→18:47）指定席（实付 ¥851 RMB）</td><td style="text-align:right;font-weight:700;">¥19,540 JPY（≈¥814）</td></tr><tr><td>餐饮</td><td>列车热茶轻食(¥1,000) + 19:20 札幌爱心「信玄 1面+1炒饭」(¥1,500)</td><td style="text-align:right;font-weight:700;">¥2,500 JPY（≈¥104）</td></tr><tr><td>交通</td><td>🚨 排雷修正：JR 札幌站→薄野酒店拖 2 大 1 小短途打车</td><td style="text-align:right;font-weight:700;">¥1,200 JPY（≈¥50）</td></tr></tbody>
         </table>
       </div>
 </section><section class="day-panel" id="panel-d4">
@@ -6596,7 +6596,7 @@ const PLAN_ITEMS = [
   { id:'p-d3-dayfood', day:'d3', cat:'餐饮', name:'爱心「六花亭雪窗(¥1,400)+朝市烤鱼(¥2,600)+美铃咖啡(¥900)」', plan:4900, curr:'JPY', pay:'cash' },
   { id:'p-d3-souv', day:'d3', cat:'购物', name:'梅澤工房木雕×2(¥1,920) + Can★Do/DAISO(¥440) + 六花亭胶带', plan:2810, curr:'JPY', pay:'cash' },
   { id:'p-d3-hkdtaxi', day:'d3', cat:'交通', name:'函馆酒店拖 2 大 1 小短途打车至 JR 函馆站', plan:700, curr:'JPY', pay:'cash' },
-  { id:'p-d3-jr', day:'d3', cat:'交通', name:'✅ 已购 JR 特急北斗 15 号（15:01→18:47）指定席（¥9,770×2）', plan:19540, curr:'JPY', pay:'card', prepaid:true },
+  { id:'p-d3-jr', day:'d3', cat:'交通', name:'✅ 已购 JR 特急北斗 15 号（15:01→18:47）指定席（¥9,770×2）', plan:19540, curr:'JPY', pay:'card', prepaid:true, prepaidActual:851, prepaidCurr:'RMB' },
   { id:'p-d3-shingen', day:'d3', cat:'餐饮', name:'列车热茶轻食(¥1,000) + 札幌爱心「信玄拉面 1面+1炒饭」', plan:2500, curr:'JPY', pay:'cash' },
   { id:'p-d3-spktaxi', day:'d3', cat:'交通', name:'JR 札幌站→薄野酒店拖 2 大 1 小短途打车', plan:1200, curr:'JPY', pay:'card' },
 
@@ -6656,7 +6656,12 @@ function defaultExpState() {
   const actuals = {};
   PLAN_ITEMS.forEach(p => {
     if (p.prepaid) {
-      actuals[p.id] = { amount: p.plan, curr: p.curr, pay: p.pay, note: '已提前下单支付' };
+      actuals[p.id] = {
+        amount: p.prepaidActual != null ? p.prepaidActual : p.plan,
+        curr: p.prepaidCurr || p.curr,
+        pay: p.pay,
+        note: '已提前下单支付'
+      };
     }
   });
   return {
@@ -6680,12 +6685,13 @@ function loadExpState() {
       actuals: parsed.actuals || def.actuals,
       extras: Array.isArray(parsed.extras) ? parsed.extras : []
     };
-    // Auto-check off newly booked Hokuto 15 once without touching user's other entries
-    if (!localStorage.getItem('hokkaido_v8_hokuto15_seeded')) {
-      if (!st.actuals['p-d3-jr']) {
-        st.actuals['p-d3-jr'] = { amount: 19540, curr: 'JPY', pay: 'card', note: '已提前线上购票（可改实付）' };
+    // Auto-check off newly booked Hokuto 15 at actual ¥851 RMB once without touching user's other entries
+    if (!localStorage.getItem('hokkaido_v8_hokuto15_851')) {
+      const curJr = st.actuals['p-d3-jr'];
+      if (!curJr || (curJr.amount === 19540 && curJr.curr === 'JPY')) {
+        st.actuals['p-d3-jr'] = { amount: 851, curr: 'RMB', pay: 'card', note: '已提前购票实付 ¥851' };
       }
-      localStorage.setItem('hokkaido_v8_hokuto15_seeded', '1');
+      localStorage.setItem('hokkaido_v8_hokuto15_851', '1');
       localStorage.setItem(EXP_STATE_KEY, JSON.stringify(st));
     }
     return st;
