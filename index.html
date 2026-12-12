@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>2026 北海道 7 日口袋路书 · 步步谷歌导航 × 实时记账</title>
+<title>2026 北海道 7 日口袋路书 · 步步谷歌导航 × 实时云同步记账</title>
 <style>
 
 :root {
@@ -1382,6 +1382,135 @@ button { font-family: inherit; }
   color: var(--muted);
 }
 
+
+/* ===================== V9 CLOUD REALTIME SYNC UI ===================== */
+.cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cloud-pill:hover { border-color: var(--harbor); color: var(--harbor); }
+.cp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94A3B8;
+  flex-shrink: 0;
+}
+.cloud-pill.st-live {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+.cloud-pill.st-live .cp-dot {
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+.cloud-pill.st-syncing {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+.cloud-pill.st-syncing .cp-dot {
+  background: #F59E0B;
+  animation: cpPulse 1s infinite ease-in-out;
+}
+.cloud-pill.st-offline {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #475569;
+}
+.cloud-pill.st-offline .cp-dot { background: #64748B; }
+.cloud-pill.st-error {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+.cloud-pill.st-error .cp-dot { background: #EF4444; }
+@keyframes cpPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.cloud-status-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+}
+.csb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.csb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.csb-meta {
+  font-size: 11.8px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.cloud-field-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+}
+.cloud-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+  background: #fff;
+}
+.cloud-input:focus {
+  outline: none;
+  border-color: var(--harbor);
+  box-shadow: 0 0 0 2px rgba(20, 72, 122, 0.12);
+}
+.cloud-acts-grid {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.cloud-hint-list {
+  margin: 10px 0 0;
+  padding-left: 17px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+@media (max-width: 520px) {
+  .cloud-pill { padding: 4px 7px; font-size: 11px; gap: 4px; }
+  .hdr-actions { gap: 4px; }
+  .brand-title { font-size: 13.5px; }
+  .qa-btn { padding: 5px 8px; font-size: 11.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -1405,6 +1534,7 @@ button { font-family: inherit; }
     </nav>
 
     <div class="hdr-actions">
+      <button type="button" class="qa-btn cloud-pill st-offline" id="hdr-cloud-pill" onclick="openCloudSyncModal()" title="双人云端实时同步"><span class="cp-dot"></span><span class="cp-txt">云同步</span></button>
       <button type="button" class="qa-btn" onclick="openJpCardModal()" title="亮手机给日本店员看">🗣️ 日文</button>
       <button type="button" class="qa-btn qa-btn-primary" onclick="openQuickExpenseModal()" title="3秒记一笔或查汇率">+ 记账</button>
     </div>
@@ -6129,6 +6259,23 @@ button { font-family: inherit; }
 
   <!-- Pane 3: Sync, Export & Rate Calculator -->
   <div class="budget-pane" id="bp-tools">
+
+    <div class="card-box" id="cloud-sync-card">
+      <h3>☁️ 双机云端实时同步（Supabase · 免费自动）</h3>
+      <div class="cloud-status-box">
+        <div class="csb-row">
+          <span class="csb-badge" id="cs-card-badge">⚪ 尚未配对云端房间</span>
+          <span style="font-size:11.5px;color:var(--muted);" id="cs-card-ver">本地模式</span>
+        </div>
+        <div class="csb-meta" id="cs-card-meta">打开专属配对链接或粘贴同步暗号后，两台手机记账、行程打卡、美食红心、机位与行前清单自动实时同步；断网先存本地，恢复信号自动上传合并。</div>
+      </div>
+      <div class="cloud-acts-grid">
+        <button type="button" class="qa-btn qa-btn-primary" onclick="cloudSyncNow('manual')">🔄 立即同步</button>
+        <button type="button" class="qa-btn" onclick="copyCloudPairLink()">🔗 复制双人配对链接</button>
+        <button type="button" class="qa-btn" onclick="openCloudSyncModal()">🔑 设置 / 查看暗号</button>
+      </div>
+    </div>
+
     <div class="card-box">
       <h3>离线三币种快算（同步实时汇率）</h3>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -6139,7 +6286,7 @@ button { font-family: inherit; }
     </div>
 
     <div class="card-box">
-      <h3>双人手机同步 &amp; Excel 导出</h3>
+      <h3>离线备用同步码 &amp; Excel 导出</h3>
       <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">离线保存于本机浏览器。晚上点复制同步码发微信给对象即可双机一致；回国可一键导出 CSV 导入《资金管理》表。</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="qa-btn qa-btn-primary" onclick="copySyncCode()">复制账单同步码</button>
@@ -6648,6 +6795,49 @@ button { font-family: inherit; }
 </div>
 
 <div class="toast" id="toast"></div>
+
+
+<div class="modal-backdrop" id="cloud-sync-modal" onclick="if(event.target===this)closeCloudSyncModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>☁️ 双人云端实时同步</h3>
+      <button type="button" class="modal-close" onclick="closeCloudSyncModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cloud-status-box">
+        <div class="csb-row">
+          <span class="csb-badge" id="cs-modal-badge">⚪ 未配对</span>
+          <span style="font-size:11.5px;color:var(--muted);" id="cs-modal-ver">—</span>
+        </div>
+        <div class="csb-meta" id="cs-modal-meta">两台手机只需配对同一个专属同步暗号，之后打开网页就会自动双向同步，完全免登录。</div>
+      </div>
+
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">本机昵称（同步提示用，如“我的手机 / 对象手机”）</label>
+      <div class="cloud-field-row" style="margin-top:0;margin-bottom:10px;">
+        <input type="text" id="cs-device-name" class="cloud-input" style="font-family:var(--sans);" maxlength="18" placeholder="例如：我的手机">
+        <button type="button" class="qa-btn" onclick="saveCloudDeviceName()">保存昵称</button>
+      </div>
+
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">双人专属同步暗号（已加密校验，外人看不到）</label>
+      <div class="cloud-field-row" style="margin-top:0;">
+        <input type="text" id="cs-key-input" class="cloud-input" placeholder="粘贴 hkd26-... 同步暗号" autocomplete="off" spellcheck="false">
+        <button type="button" class="qa-btn qa-btn-primary" onclick="applyCloudKeyInput()">连接</button>
+      </div>
+
+      <div class="cloud-acts-grid">
+        <button type="button" class="qa-btn qa-btn-primary" onclick="copyCloudPairLink()">🔗 复制专属配对链接发对象</button>
+        <button type="button" class="qa-btn" onclick="cloudSyncNow('manual')">🔄 立即同步</button>
+        <button type="button" class="btn-xs btn-xs-del" style="padding:6px 10px;" onclick="unlinkCloudSync()">解绑本机</button>
+      </div>
+
+      <ul class="cloud-hint-list">
+        <li><strong>同步内容</strong>：实时记账（含临时开销）、汇率与现金设置、行程打卡勾选、美食想吃红心、拍照机位进度、行前清单。</li>
+        <li><strong>不同步内容</strong>：你当前翻到第几天/滚动位置各自独立，两台手机互不抢屏。</li>
+        <li><strong>断网安全</strong>：地铁/JR 隧道/飞机上照常记账打卡，恢复网络自动合并上传，不会互相覆盖。</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 
 <script>
@@ -8151,6 +8341,1035 @@ toggleAllStopDrawers = function() {
   }
   showToast(allExpanded ? '已展开全部「吃·玩·看」详情' : '已切回极简导航路线视图');
 };
+
+
+/* ===================== V9 SUPABASE REALTIME TWO-PHONE CLOUD SYNC ===================== */
+(function initHokkaidoCloudSync() {
+  const SB_URL = "https://urasbfkrjfhwwdwqruzc.supabase.co";
+  const SB_KEY = "sb_publishable_sipNl_DYdYcjUKB7BOP8YQ_KsZH-uem";
+  const CANONICAL_URL = "https://2565247067.github.io/hokkaido-winter-2026/";
+
+  const CLOUD_KEY_STORE = "hokkaido_v9_cloud_key";
+  const CLOUD_META_STORE = "hokkaido_v9_cloud_meta";
+  const CLOUD_DEV_ID_STORE = "hokkaido_v9_device_id";
+  const CLOUD_DEV_NAME_STORE = "hokkaido_v9_device_name";
+  const CLOUD_VER_STORE = "hokkaido_v9_server_version";
+  const CLOUD_HASH_STORE = "hokkaido_v9_room_hash";
+  const CLOUD_DIRTY_STORE = "hokkaido_v9_dirty";
+
+  const deviceId = (() => {
+    try {
+      let id = localStorage.getItem(CLOUD_DEV_ID_STORE);
+      if (!id) {
+        id = "dev-" + Math.random().toString(36).slice(2, 8) + "-" + Date.now().toString(36).slice(-4);
+        localStorage.setItem(CLOUD_DEV_ID_STORE, id);
+      }
+      return id;
+    } catch (e) {
+      return "dev-tmp";
+    }
+  })();
+
+  function getDeviceName() {
+    try { return localStorage.getItem(CLOUD_DEV_NAME_STORE) || ""; } catch (e) { return ""; }
+  }
+  function getCloudKey() {
+    try { return (localStorage.getItem(CLOUD_KEY_STORE) || "").trim(); } catch (e) { return ""; }
+  }
+  function setCloudKey(k) {
+    try {
+      if (k) localStorage.setItem(CLOUD_KEY_STORE, k.trim());
+      else localStorage.removeItem(CLOUD_KEY_STORE);
+    } catch (e) {}
+  }
+
+  // Per-item timestamp maps so concurrent edits on two phones NEVER overwrite each other!
+  function loadMeta() {
+    try {
+      const raw = localStorage.getItem(CLOUD_META_STORE);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        rateTs: Number(parsed.rateTs) || 0,
+        initCashTs: Number(parsed.initCashTs) || 0,
+        optsTs: parsed.optsTs && typeof parsed.optsTs === "object" ? parsed.optsTs : {},
+        actualsTs: parsed.actualsTs && typeof parsed.actualsTs === "object" ? parsed.actualsTs : {},
+        actualsDel: parsed.actualsDel && typeof parsed.actualsDel === "object" ? parsed.actualsDel : {},
+        extrasDel: parsed.extrasDel && typeof parsed.extrasDel === "object" ? parsed.extrasDel : {},
+        stops: parsed.stops && typeof parsed.stops === "object" ? parsed.stops : {},
+        shots: parsed.shots && typeof parsed.shots === "object" ? parsed.shots : {},
+        kits: parsed.kits && typeof parsed.kits === "object" ? parsed.kits : {},
+        foods: parsed.foods && typeof parsed.foods === "object" ? parsed.foods : {},
+        resetTs: Number(parsed.resetTs) || 0
+      };
+    } catch (e) {
+      return {
+        rateTs: 0, initCashTs: 0, optsTs: {}, actualsTs: {}, actualsDel: {}, extrasDel: {},
+        stops: {}, shots: {}, kits: {}, foods: {}, resetTs: 0
+      };
+    }
+  }
+  let cloudMeta = loadMeta();
+  function saveMeta() {
+    try { localStorage.setItem(CLOUD_META_STORE, JSON.stringify(cloudMeta)); } catch (e) {}
+  }
+
+  let serverVersion = (() => {
+    try { return Number(localStorage.getItem(CLOUD_VER_STORE)) || 0; } catch (e) { return 0; }
+  })();
+  let roomHash = (() => {
+    try { return localStorage.getItem(CLOUD_HASH_STORE) || ""; } catch (e) { return ""; }
+  })();
+  let isDirty = (() => {
+    try { return localStorage.getItem(CLOUD_DIRTY_STORE) === "1"; } catch (e) { return false; }
+  })();
+  function setDirty(v) {
+    isDirty = !!v;
+    try { localStorage.setItem(CLOUD_DIRTY_STORE, isDirty ? "1" : "0"); } catch (e) {}
+  }
+  function setServerMeta(ver, hash) {
+    if (ver) {
+      serverVersion = Number(ver) || serverVersion;
+      try { localStorage.setItem(CLOUD_VER_STORE, String(serverVersion)); } catch (e) {}
+    }
+    if (hash) {
+      roomHash = hash;
+      try { localStorage.setItem(CLOUD_HASH_STORE, roomHash); } catch (e) {}
+    }
+  }
+
+  let syncStatus = "unpaired"; // unpaired | live | syncing | offline | error
+  let lastSyncAt = 0;
+  let lastErrorMsg = "";
+  let ws = null;
+  let wsConnected = false;
+  let wsHeartbeat = null;
+  let wsReconnectTimer = null;
+  let wsRefCounter = 1;
+  let wsJoinRef = "1";
+  let pushDebounceTimer = null;
+  let syncInFlight = false;
+  let pendingPushAgain = false;
+  let applyingRemote = false;
+
+  // Snapshot local state into a clean portable cloud document
+  function buildLocalSnapshot() {
+    // Ensure any existing localStorage selections have metadata entries (without overriding real timestamps)
+    try {
+      const doneStops = JSON.parse(localStorage.getItem(STOP_DONE_KEY) || "[]");
+      doneStops.forEach(id => { if (!cloudMeta.stops[id]) cloudMeta.stops[id] = { v: true, ts: 1 }; });
+      const doneShots = JSON.parse(localStorage.getItem(SHOT_STORAGE_KEY) || "[]");
+      doneShots.forEach(id => { if (!cloudMeta.shots[id]) cloudMeta.shots[id] = { v: true, ts: 1 }; });
+      const doneKits = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "[]");
+      doneKits.forEach(id => { if (!cloudMeta.kits[id]) cloudMeta.kits[id] = { v: true, ts: 1 }; });
+    } catch (e) {}
+
+    const actuals = {};
+    Object.keys(expState.actuals || {}).forEach(pid => {
+      const a = expState.actuals[pid];
+      if (!a) return;
+      actuals[pid] = {
+        amount: a.amount,
+        curr: a.curr,
+        pay: a.pay,
+        note: a.note || "",
+        ts: Number(a.ts) || Number(cloudMeta.actualsTs[pid]) || 1
+      };
+    });
+
+    const extras = (expState.extras || []).map(ex => ({
+      id: ex.id,
+      day: ex.day,
+      cat: ex.cat,
+      name: ex.name,
+      amount: ex.amount,
+      curr: ex.curr,
+      pay: ex.pay,
+      ts: Number(ex.ts) || 1,
+      updatedAt: Number(ex.updatedAt) || Number(ex.ts) || 1
+    }));
+
+    return {
+      schemaVersion: 1,
+      resetTs: cloudMeta.resetTs || 0,
+      rate: expState.rate,
+      rateTs: cloudMeta.rateTs || 0,
+      initCashJpy: expState.initCashJpy,
+      initCashTs: cloudMeta.initCashTs || 0,
+      opts: Object.assign({}, expState.opts),
+      optsTs: Object.assign({}, cloudMeta.optsTs),
+      actuals,
+      actualsDel: Object.assign({}, cloudMeta.actualsDel),
+      extras,
+      extrasDel: Object.assign({}, cloudMeta.extrasDel),
+      stops: Object.assign({}, cloudMeta.stops),
+      shots: Object.assign({}, cloudMeta.shots),
+      kits: Object.assign({}, cloudMeta.kits),
+      foods: Object.assign({}, cloudMeta.foods)
+    };
+  }
+
+  function mergeBoolMap(a, b) {
+    const out = {};
+    const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+    keys.forEach(k => {
+      const ea = a && a[k];
+      const eb = b && b[k];
+      if (ea && !eb) out[k] = { v: !!ea.v, ts: Number(ea.ts) || 1 };
+      else if (!ea && eb) out[k] = { v: !!eb.v, ts: Number(eb.ts) || 1 };
+      else if (ea && eb) {
+        out[k] = (Number(eb.ts) || 0) >= (Number(ea.ts) || 0)
+          ? { v: !!eb.v, ts: Number(eb.ts) || 1 }
+          : { v: !!ea.v, ts: Number(ea.ts) || 1 };
+      }
+    });
+    return out;
+  }
+
+  // Conflict-free deterministic merge of local & remote snapshots
+  function mergeSnapshots(localSnap, remoteSnap) {
+    if (!remoteSnap || !remoteSnap.schemaVersion) return localSnap;
+
+    const resetTs = Math.max(Number(localSnap.resetTs) || 0, Number(remoteSnap.resetTs) || 0);
+
+    // Rate & Init Cash (last-write-wins)
+    const useRemoteRate = (Number(remoteSnap.rateTs) || 0) > (Number(localSnap.rateTs) || 0);
+    const rate = useRemoteRate ? Number(remoteSnap.rate) : Number(localSnap.rate);
+    const rateTs = Math.max(Number(localSnap.rateTs) || 0, Number(remoteSnap.rateTs) || 0);
+
+    const useRemoteCash = (Number(remoteSnap.initCashTs) || 0) > (Number(localSnap.initCashTs) || 0);
+    const initCashJpy = useRemoteCash ? Number(remoteSnap.initCashJpy) : Number(localSnap.initCashJpy);
+    const initCashTs = Math.max(Number(localSnap.initCashTs) || 0, Number(remoteSnap.initCashTs) || 0);
+
+    // Budget toggles (per-key LWW)
+    const opts = Object.assign({}, localSnap.opts);
+    const optsTs = Object.assign({}, localSnap.optsTs);
+    ["hkRefund", "moiwa", "useat", "hkTransit"].forEach(k => {
+      const lt = Number(localSnap.optsTs && localSnap.optsTs[k]) || 0;
+      const rt = Number(remoteSnap.optsTs && remoteSnap.optsTs[k]) || 0;
+      if (rt > lt && remoteSnap.opts && k in remoteSnap.opts) {
+        opts[k] = !!remoteSnap.opts[k];
+        optsTs[k] = rt;
+      } else {
+        optsTs[k] = lt;
+      }
+    });
+
+    // Planned actuals + tombstones
+    const actuals = {};
+    const actualsDel = {};
+    const pKeys = new Set([
+      ...Object.keys(localSnap.actuals || {}),
+      ...Object.keys(remoteSnap.actuals || {}),
+      ...Object.keys(localSnap.actualsDel || {}),
+      ...Object.keys(remoteSnap.actualsDel || {})
+    ]);
+    pKeys.forEach(pid => {
+      const delTs = Math.max(
+        Number(localSnap.actualsDel && localSnap.actualsDel[pid]) || 0,
+        Number(remoteSnap.actualsDel && remoteSnap.actualsDel[pid]) || 0
+      );
+      if (delTs > 0) actualsDel[pid] = delTs;
+
+      const la = localSnap.actuals && localSnap.actuals[pid];
+      const ra = remoteSnap.actuals && remoteSnap.actuals[pid];
+      let win = null;
+      if (la && !ra) win = la;
+      else if (!la && ra) win = ra;
+      else if (la && ra) win = (Number(ra.ts) || 0) >= (Number(la.ts) || 0) ? ra : la;
+
+      if (win) {
+        const wts = Number(win.ts) || 1;
+        const planMeta = PLAN_ITEMS.find(p => p.id === pid);
+        const isPrepaidDefault = !!(planMeta && planMeta.prepaid && wts <= 1);
+        if (delTs >= wts) {
+          // Deleted after last edit
+        } else if (resetTs > wts && !isPrepaidDefault) {
+          // Cleared by an explicit resetExpenses()
+          actualsDel[pid] = Math.max(delTs, resetTs);
+        } else {
+          actuals[pid] = Object.assign({}, win, { ts: wts });
+        }
+      }
+    });
+
+    // Extras + tombstones (union by id)
+    const extrasById = {};
+    const extrasDel = {};
+    Object.keys(localSnap.extrasDel || {}).forEach(id => { extrasDel[id] = Number(localSnap.extrasDel[id]) || 0; });
+    Object.keys(remoteSnap.extrasDel || {}).forEach(id => {
+      extrasDel[id] = Math.max(extrasDel[id] || 0, Number(remoteSnap.extrasDel[id]) || 0);
+    });
+    const addExtras = list => {
+      (list || []).forEach(ex => {
+        if (!ex || !ex.id) return;
+        const uts = Number(ex.updatedAt) || Number(ex.ts) || 1;
+        const cur = extrasById[ex.id];
+        if (!cur || uts >= (Number(cur.updatedAt) || Number(cur.ts) || 0)) {
+          extrasById[ex.id] = Object.assign({}, ex, { updatedAt: uts });
+        }
+      });
+    };
+    addExtras(localSnap.extras);
+    addExtras(remoteSnap.extras);
+
+    const extras = [];
+    Object.keys(extrasById).forEach(id => {
+      const ex = extrasById[id];
+      const uts = Number(ex.updatedAt) || Number(ex.ts) || 1;
+      const dts = Number(extrasDel[id]) || 0;
+      if (dts >= uts) return;
+      if (resetTs > uts) {
+        extrasDel[id] = Math.max(dts, resetTs);
+        return;
+      }
+      extras.push(ex);
+    });
+    extras.sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+
+    return {
+      schemaVersion: 1,
+      resetTs,
+      rate: rate > 0 ? rate : 24.16,
+      rateTs,
+      initCashJpy: initCashJpy >= 0 ? initCashJpy : 40000,
+      initCashTs,
+      opts,
+      optsTs,
+      actuals,
+      actualsDel,
+      extras,
+      extrasDel,
+      stops: mergeBoolMap(localSnap.stops, remoteSnap.stops),
+      shots: mergeBoolMap(localSnap.shots, remoteSnap.shots),
+      kits: mergeBoolMap(localSnap.kits, remoteSnap.kits),
+      foods: mergeBoolMap(localSnap.foods, remoteSnap.foods)
+    };
+  }
+
+  function snapshotsEqual(a, b) {
+    try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; }
+  }
+
+  // Apply merged snapshot back to local state + all UI widgets
+  function applySnapshotToApp(snap) {
+    applyingRemote = true;
+    try {
+      expState.rate = Number(snap.rate) > 0 ? Number(snap.rate) : 24.16;
+      expState.initCashJpy = Number(snap.initCashJpy) >= 0 ? Number(snap.initCashJpy) : 40000;
+      expState.opts = Object.assign({ hkRefund: true, moiwa: true, useat: true, hkTransit: true }, snap.opts || {});
+      expState.actuals = {};
+      cloudMeta.actualsTs = {};
+      Object.keys(snap.actuals || {}).forEach(pid => {
+        const a = snap.actuals[pid];
+        expState.actuals[pid] = { amount: a.amount, curr: a.curr, pay: a.pay, note: a.note || "", ts: a.ts || 1 };
+        cloudMeta.actualsTs[pid] = a.ts || 1;
+      });
+      expState.extras = (snap.extras || []).map(ex => Object.assign({}, ex));
+
+      cloudMeta.resetTs = snap.resetTs || 0;
+      cloudMeta.rateTs = snap.rateTs || 0;
+      cloudMeta.initCashTs = snap.initCashTs || 0;
+      cloudMeta.optsTs = Object.assign({}, snap.optsTs || {});
+      cloudMeta.actualsDel = Object.assign({}, snap.actualsDel || {});
+      cloudMeta.extrasDel = Object.assign({}, snap.extrasDel || {});
+      cloudMeta.stops = Object.assign({}, snap.stops || {});
+      cloudMeta.shots = Object.assign({}, snap.shots || {});
+      cloudMeta.kits = Object.assign({}, snap.kits || {});
+      cloudMeta.foods = Object.assign({}, snap.foods || {});
+      saveMeta();
+
+      // Persist all localStorage keys cleanly
+      try { localStorage.setItem(EXP_STATE_KEY, JSON.stringify(expState)); } catch (e) {}
+
+      const stopIds = Object.keys(cloudMeta.stops).filter(id => cloudMeta.stops[id] && cloudMeta.stops[id].v);
+      try { localStorage.setItem(STOP_DONE_KEY, JSON.stringify(stopIds)); } catch (e) {}
+
+      const shotIds = Object.keys(cloudMeta.shots).filter(id => cloudMeta.shots[id] && cloudMeta.shots[id].v);
+      try { localStorage.setItem(SHOT_STORAGE_KEY, JSON.stringify(shotIds)); } catch (e) {}
+
+      const kitIds = Object.keys(cloudMeta.kits).filter(id => cloudMeta.kits[id] && cloudMeta.kits[id].v);
+      try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(kitIds)); } catch (e) {}
+
+      // Food wishes start from DEFAULT_FOOD_WISHES and apply synced overrides
+      const foodSet = new Set(DEFAULT_FOOD_WISHES);
+      Object.keys(cloudMeta.foods).forEach(fid => {
+        const entry = cloudMeta.foods[fid];
+        if (!entry) return;
+        if (entry.v) foodSet.add(fid); else foodSet.delete(fid);
+      });
+      try { localStorage.setItem(FOOD_WISH_KEY, JSON.stringify(Array.from(foodSet))); } catch (e) {}
+
+      // Refresh every UI surface cleanly
+      if (typeof renderExpenseDashboard === "function") renderExpenseDashboard();
+      if (typeof calcFrom === "function") calcFrom("RMB");
+      if (typeof loadStopsDone === "function") loadStopsDone();
+      // Reset shot checkboxes cleanly before re-applying
+      document.querySelectorAll(".shoot-chk").forEach(c => {
+        c.checked = false;
+        const card = c.closest(".shoot-card");
+        if (card) card.classList.remove("checked");
+      });
+      if (typeof loadShots === "function") loadShots();
+      if (typeof loadKitChecks === "function") loadKitChecks();
+      if (typeof syncWishUI === "function") syncWishUI();
+      if (typeof applyFoodFilters === "function" && foodFilter && foodFilter.wishOnly) applyFoodFilters();
+    } finally {
+      applyingRemote = false;
+    }
+  }
+
+  // ===================== UI STATUS BADGES =====================
+  function fmtSyncTime(ts) {
+    if (!ts) return "尚未同步";
+    const d = new Date(ts);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+  }
+
+  function updateCloudUI() {
+    const key = getCloudKey();
+    const pill = document.getElementById("hdr-cloud-pill");
+    const cBadge = document.getElementById("cs-card-badge");
+    const cVer = document.getElementById("cs-card-ver");
+    const cMeta = document.getElementById("cs-card-meta");
+    const mBadge = document.getElementById("cs-modal-badge");
+    const mVer = document.getElementById("cs-modal-ver");
+    const mMeta = document.getElementById("cs-modal-meta");
+
+    let cls = "st-offline";
+    let pillTxt = "云同步";
+    let badgeTxt = "⚪ 尚未配对云端房间";
+    let verTxt = "仅本机缓存";
+    let metaTxt = "点「设置 / 查看暗号」粘贴专属暗号，或直接用双人配对链接打开，即可开启两台手机实时同步。";
+
+    if (!key) {
+      cls = "st-offline";
+      pillTxt = "配对云";
+    } else if (syncStatus === "syncing") {
+      cls = "st-syncing";
+      pillTxt = "同步中";
+      badgeTxt = "🟡 正在与云端同步…";
+      verTxt = serverVersion ? ("云端 v" + serverVersion) : "连接中";
+      metaTxt = "正在合并双机最新记账与打卡进度…";
+    } else if (syncStatus === "live") {
+      cls = "st-live";
+      pillTxt = wsConnected ? "实时" : "已同步";
+      badgeTxt = wsConnected ? "🟢 云端实时推送已连接" : "🟢 云端自动同步已开启";
+      verTxt = "v" + (serverVersion || 1) + " · " + fmtSyncTime(lastSyncAt);
+      metaTxt = (wsConnected ? "实时推送在线：另一台手机改动会在 1 秒内自动同步到本机。" : "已开启后台自动轮询与切屏刷新（每 15 秒检测新改动）。") + " 断网自动缓存不丢账。";
+    } else if (syncStatus === "error") {
+      cls = "st-error";
+      pillTxt = "待重试";
+      badgeTxt = "🔴 " + (lastErrorMsg || "同步暗号无效或网络异常");
+      verTxt = isDirty ? "本地有待上传改动" : (serverVersion ? ("本地 v" + serverVersion) : "未连接");
+      metaTxt = lastErrorMsg || "请检查同步暗号是否正确，或稍后点「立即同步」重试；本地修改已安全保存。";
+    } else {
+      cls = "st-offline";
+      pillTxt = isDirty ? "待上传" : "离线";
+      badgeTxt = isDirty ? "🟠 离线模式（有改动待联网上传）" : "⚪ 离线模式（恢复网络自动同步）";
+      verTxt = serverVersion ? ("本地 v" + serverVersion) : "离线缓存";
+      metaTxt = "当前暂无网络连接，所有记账和打卡已安全存在手机本地，恢复信号后自动合并上传。";
+    }
+
+    if (pill) {
+      pill.className = "qa-btn cloud-pill " + cls;
+      const txtEl = pill.querySelector(".cp-txt");
+      if (txtEl) txtEl.textContent = pillTxt;
+    }
+    if (cBadge) cBadge.textContent = badgeTxt;
+    if (cVer) cVer.textContent = verTxt;
+    if (cMeta) cMeta.textContent = metaTxt;
+    if (mBadge) mBadge.textContent = badgeTxt;
+    if (mVer) mVer.textContent = verTxt;
+    if (mMeta) mMeta.textContent = metaTxt;
+  }
+
+  // ===================== REST API HELPERS =====================
+  async function sbFetch(path, opts) {
+    const key = getCloudKey();
+    if (!key) throw new Error("NO_KEY");
+    const headers = Object.assign({
+      apikey: SB_KEY,
+      "content-type": "application/json",
+      "x-trip-key": key
+    }, (opts && opts.headers) || {});
+    const res = await fetch(SB_URL + path, Object.assign({}, opts, { headers }));
+    const text = await res.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      const err = new Error((json && json.message) || ("HTTP " + res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return json;
+  }
+
+  async function fetchRemoteRow(versionOnly) {
+    const sel = versionOnly ? "version" : "room_hash,state,version,updated_at,updated_by";
+    const rows = await sbFetch("/rest/v1/trip_sync_rooms?select=" + sel, { method: "GET" });
+    if (!Array.isArray(rows) || rows.length === 0) {
+      const err = new Error("同步暗号不对，请核对后重试");
+      err.code = "INVALID_KEY";
+      throw err;
+    }
+    return rows[0];
+  }
+
+  async function patchRemoteRow(expectedVersion, stateObj) {
+    const who = (getDeviceName() || deviceId).slice(0, 48);
+    const rows = await sbFetch("/rest/v1/trip_sync_rooms?version=eq." + encodeURIComponent(expectedVersion), {
+      method: "PATCH",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ state: stateObj, updated_by: who })
+    });
+    return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+  }
+
+  // ===================== NATIVE WEBSOCKET REALTIME BROADCAST =====================
+  function sendBroadcastPing(newVersion) {
+    if (!roomHash) return;
+    const senderLabel = getDeviceName() || deviceId;
+    const msgPayload = { version: newVersion, sender: deviceId, senderName: senderLabel };
+    if (ws && wsConnected && ws.readyState === WebSocket.OPEN) {
+      try {
+        ws.send(JSON.stringify({
+          topic: "realtime:trip:" + roomHash,
+          event: "broadcast",
+          payload: { type: "broadcast", event: "sync", payload: msgPayload },
+          ref: String(++wsRefCounter),
+          join_ref: wsJoinRef
+        }));
+        return;
+      } catch (e) {}
+    }
+    // Fallback REST broadcast so paired phone on WS still gets instant push
+    try {
+      fetch(SB_URL + "/realtime/v1/api/broadcast", {
+        method: "POST",
+        headers: { apikey: SB_KEY, "content-type": "application/json" },
+        body: JSON.stringify({
+          messages: [{ topic: "trip:" + roomHash, event: "sync", payload: msgPayload }]
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function disconnectRealtimeWS() {
+    wsConnected = false;
+    if (wsHeartbeat) { clearInterval(wsHeartbeat); wsHeartbeat = null; }
+    if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
+    if (ws) {
+      try { ws.onclose = null; ws.onerror = null; ws.onmessage = null; ws.close(); } catch (e) {}
+      ws = null;
+    }
+  }
+
+  function connectRealtimeWS() {
+    if (!getCloudKey() || !roomHash || typeof WebSocket === "undefined") return;
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+
+    disconnectRealtimeWS();
+    const wsUrl = SB_URL.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(SB_KEY) + "&vsn=1.0.0";
+    try {
+      ws = new WebSocket(wsUrl);
+    } catch (e) {
+      return;
+    }
+
+    ws.onopen = () => {
+      wsJoinRef = String(++wsRefCounter);
+      try {
+        ws.send(JSON.stringify({
+          topic: "realtime:trip:" + roomHash,
+          event: "phx_join",
+          payload: {
+            config: {
+              broadcast: { ack: false, self: false },
+              presence: { enabled: false },
+              private: false
+            }
+          },
+          ref: wsJoinRef,
+          join_ref: wsJoinRef
+        }));
+      } catch (e) {}
+      wsHeartbeat = setInterval(() => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: String(++wsRefCounter) }));
+          } catch (e) {}
+        }
+      }, 25000);
+    };
+
+    ws.onmessage = (ev) => {
+      let msg = null;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (!msg) return;
+      if (msg.event === "phx_reply" && msg.ref === wsJoinRef && msg.payload && msg.payload.status === "ok") {
+        wsConnected = true;
+        if (syncStatus !== "syncing" && syncStatus !== "error") syncStatus = "live";
+        updateCloudUI();
+        return;
+      }
+      if (msg.event === "broadcast" && msg.payload && msg.payload.event === "sync") {
+        const p = msg.payload.payload || {};
+        if (p.sender === deviceId) return;
+        if (!p.version || Number(p.version) > serverVersion) {
+          cloudSyncNow("realtime", p.senderName || "");
+        }
+      }
+    };
+
+    ws.onerror = () => {
+      wsConnected = false;
+    };
+
+    ws.onclose = () => {
+      wsConnected = false;
+      if (wsHeartbeat) { clearInterval(wsHeartbeat); wsHeartbeat = null; }
+      if (syncStatus === "live") updateCloudUI();
+      if (getCloudKey() && roomHash && (typeof navigator === "undefined" || navigator.onLine !== false)) {
+        wsReconnectTimer = setTimeout(() => connectRealtimeWS(), 6000);
+      }
+    };
+  }
+
+  // ===================== CORE TWO-WAY MERGE SYNC LOOP =====================
+  async function cloudSyncNow(reason, remoteActorName) {
+    const key = getCloudKey();
+    if (!key) {
+      syncStatus = "unpaired";
+      updateCloudUI();
+      return false;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      syncStatus = "offline";
+      updateCloudUI();
+      if (reason === "manual") showToast("当前无网络，已暂存手机本地，联网自动同步");
+      return false;
+    }
+    if (syncInFlight) {
+      if (reason === "local") pendingPushAgain = true;
+      return false;
+    }
+
+    syncInFlight = true;
+    const prevStatus = syncStatus;
+    if (reason === "manual" || reason === "pair" || prevStatus !== "live") {
+      syncStatus = "syncing";
+      updateCloudUI();
+    }
+
+    try {
+      // Lightweight poll short-circuit when nothing locally dirty
+      if (reason === "poll" && !isDirty && serverVersion > 0) {
+        const peek = await fetchRemoteRow(true);
+        if (Number(peek.version) === serverVersion) {
+          lastSyncAt = Date.now();
+          syncStatus = "live";
+          updateCloudUI();
+          return true;
+        }
+      }
+
+      let attempt = 0;
+      let pulledChanges = false;
+      let pushedChanges = false;
+
+      while (attempt < 3) {
+        attempt++;
+        const row = await fetchRemoteRow(false);
+        setServerMeta(row.version, row.room_hash);
+
+        const localSnap = buildLocalSnapshot();
+        const remoteSnap = row.state && row.state.schemaVersion ? row.state : null;
+        const merged = mergeSnapshots(localSnap, remoteSnap);
+
+        const localChanged = !snapshotsEqual(localSnap, merged);
+        const remoteNeedsWrite = !remoteSnap || !snapshotsEqual(remoteSnap, merged) || isDirty;
+
+        if (localChanged) {
+          applySnapshotToApp(merged);
+          pulledChanges = true;
+        }
+
+        if (remoteNeedsWrite) {
+          const updated = await patchRemoteRow(row.version, merged);
+          if (updated) {
+            setServerMeta(updated.version, updated.room_hash);
+            setDirty(false);
+            pushedChanges = true;
+            sendBroadcastPing(updated.version);
+            break;
+          }
+          // Optimistic version conflict: another phone wrote simultaneously -> loop & re-merge!
+          continue;
+        } else {
+          setDirty(false);
+          break;
+        }
+      }
+
+      lastSyncAt = Date.now();
+      lastErrorMsg = "";
+      syncStatus = "live";
+      updateCloudUI();
+      connectRealtimeWS();
+
+      if (reason === "manual") {
+        showToast(pulledChanges ? "☁️ 已拉取并合并对方最新改动！" : "☁️ 云端已是最新（v" + serverVersion + "）");
+      } else if (reason === "pair") {
+        showToast("☁️ 配对成功！双机实时同步已开启");
+      } else if (pulledChanges && (reason === "realtime" || reason === "poll" || reason === "visible")) {
+        const who = remoteActorName && !remoteActorName.startsWith("dev-") ? remoteActorName : "另一台手机";
+        showToast("☁️ 已实时同步 " + who + " 的新改动");
+      }
+      return true;
+    } catch (err) {
+      if (err && err.code === "INVALID_KEY") {
+        syncStatus = "error";
+        lastErrorMsg = err.message;
+        disconnectRealtimeWS();
+        if (reason === "pair" || reason === "manual") showToast("❌ " + err.message);
+      } else {
+        syncStatus = (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "error";
+        lastErrorMsg = "网络波动，已暂存本地（稍后自动重试）";
+        if (reason === "manual" || reason === "pair") showToast("⚠️ 云端连接超时，已暂存本地");
+      }
+      updateCloudUI();
+      return false;
+    } finally {
+      syncInFlight = false;
+      if (pendingPushAgain) {
+        pendingPushAgain = false;
+        scheduleCloudPush();
+      }
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (applyingRemote) return;
+    setDirty(true);
+    if (!getCloudKey()) return;
+    clearTimeout(pushDebounceTimer);
+    pushDebounceTimer = setTimeout(() => {
+      cloudSyncNow("local");
+    }, 350);
+  }
+
+  // ===================== HOOK ALL EXISTING STATE MUTATORS CLEANLY =====================
+  const _origSaveExpState = saveExpState;
+  saveExpState = function() {
+    _origSaveExpState();
+    if (!applyingRemote) scheduleCloudPush();
+  };
+
+  const _origUpdateRate = updateRateSetting;
+  updateRateSetting = function(val) {
+    cloudMeta.rateTs = Date.now();
+    saveMeta();
+    _origUpdateRate(val);
+  };
+
+  const _origUpdateCash = updateCashSetting;
+  updateCashSetting = function(val) {
+    cloudMeta.initCashTs = Date.now();
+    saveMeta();
+    _origUpdateCash(val);
+  };
+
+  const _origToggleBudgetOpt = toggleBudgetOpt;
+  toggleBudgetOpt = function(key, checked) {
+    cloudMeta.optsTs[key] = Date.now();
+    saveMeta();
+    _origToggleBudgetOpt(key, checked);
+  };
+
+  const _origConfirmPlanAsIs = confirmPlanAsIs;
+  confirmPlanAsIs = function(planId) {
+    const now = Date.now();
+    cloudMeta.actualsTs[planId] = now;
+    delete cloudMeta.actualsDel[planId];
+    saveMeta();
+    _origConfirmPlanAsIs(planId);
+    if (expState.actuals[planId]) expState.actuals[planId].ts = now;
+  };
+
+  const _origSaveExpenseModal = saveExpenseModal;
+  saveExpenseModal = function() {
+    const mode = document.getElementById("em-mode").value;
+    const tid = document.getElementById("em-target-id").value;
+    const now = Date.now();
+    if (mode === "plan" && tid) {
+      cloudMeta.actualsTs[tid] = now;
+      delete cloudMeta.actualsDel[tid];
+      saveMeta();
+    }
+    _origSaveExpenseModal();
+    if (mode === "plan" && tid && expState.actuals[tid]) {
+      expState.actuals[tid].ts = now;
+      _origSaveExpState();
+    } else if (mode === "edit-extra" && tid) {
+      const ex = expState.extras.find(e => e.id === tid);
+      if (ex) { ex.updatedAt = now; _origSaveExpState(); }
+    } else if (mode === "extra" && expState.extras.length) {
+      const last = expState.extras[expState.extras.length - 1];
+      if (last && !last.updatedAt) { last.updatedAt = now; _origSaveExpState(); }
+    }
+  };
+
+  const _origClearOrDelete = clearOrDeleteExpense;
+  clearOrDeleteExpense = function() {
+    const mode = document.getElementById("em-mode").value;
+    const tid = document.getElementById("em-target-id").value;
+    const now = Date.now();
+    if (mode === "plan" && tid) {
+      cloudMeta.actualsDel[tid] = now;
+      delete cloudMeta.actualsTs[tid];
+      saveMeta();
+    } else if (tid) {
+      cloudMeta.extrasDel[tid] = now;
+      saveMeta();
+    }
+    _origClearOrDelete();
+  };
+
+  const _origDeleteExtra = deleteExtra;
+  deleteExtra = function(id) {
+    cloudMeta.extrasDel[id] = Date.now();
+    saveMeta();
+    _origDeleteExtra(id);
+  };
+
+  const _origResetExpenses = resetExpenses;
+  resetExpenses = function() {
+    const prevActuals = Object.assign({}, expState.actuals);
+    const prevExtras = (expState.extras || []).slice();
+    _origResetExpenses();
+    // Detect if user confirmed confirm() by checking if state changed or actuals reset
+    if (Object.keys(expState.actuals).length <= 3 && expState.extras.length === 0 && (prevExtras.length > 0 || Object.keys(prevActuals).length !== Object.keys(expState.actuals).length)) {
+      const now = Date.now();
+      cloudMeta.resetTs = now;
+      Object.keys(prevActuals).forEach(pid => {
+        if (!expState.actuals[pid]) {
+          cloudMeta.actualsDel[pid] = now;
+          delete cloudMeta.actualsTs[pid];
+        }
+      });
+      Object.keys(expState.actuals).forEach(pid => {
+        expState.actuals[pid].ts = now;
+        cloudMeta.actualsTs[pid] = now;
+        delete cloudMeta.actualsDel[pid];
+      });
+      prevExtras.forEach(ex => { cloudMeta.extrasDel[ex.id] = now; });
+      saveMeta();
+      _origSaveExpState();
+      scheduleCloudPush();
+    }
+  };
+
+  const _origToggleStopDone = toggleStopDone;
+  toggleStopDone = function(btn) {
+    _origToggleStopDone(btn);
+    if (applyingRemote) return;
+    const card = btn && btn.closest(".step-node");
+    if (card && card.dataset.stopId) {
+      cloudMeta.stops[card.dataset.stopId] = { v: card.classList.contains("is-done"), ts: Date.now() };
+      saveMeta();
+      scheduleCloudPush();
+    }
+  };
+
+  const _origToggleShot = toggleShot;
+  toggleShot = function(chk) {
+    _origToggleShot(chk);
+    if (applyingRemote) return;
+    if (chk && chk.dataset.shot) {
+      cloudMeta.shots[chk.dataset.shot] = { v: !!chk.checked, ts: Date.now() };
+      saveMeta();
+      scheduleCloudPush();
+    }
+  };
+
+  const _origResetShots = resetShots;
+  resetShots = function() {
+    _origResetShots();
+    if (applyingRemote) return;
+    const now = Date.now();
+    document.querySelectorAll(".shoot-chk[data-shot]").forEach(c => {
+      cloudMeta.shots[c.dataset.shot] = { v: false, ts: now };
+    });
+    saveMeta();
+    scheduleCloudPush();
+  };
+
+  const _origToggleKitCheck = toggleKitCheck;
+  toggleKitCheck = function(chk) {
+    _origToggleKitCheck(chk);
+    if (applyingRemote) return;
+    if (chk && chk.dataset.kid) {
+      cloudMeta.kits[chk.dataset.kid] = { v: !!chk.checked, ts: Date.now() };
+      saveMeta();
+      scheduleCloudPush();
+    }
+  };
+
+  const _origToggleFoodWish = toggleFoodWish;
+  toggleFoodWish = function(btn) {
+    _origToggleFoodWish(btn);
+    if (applyingRemote) return;
+    const fid = btn && btn.dataset.fid;
+    if (fid) {
+      const wishes = getFoodWishes();
+      cloudMeta.foods[fid] = { v: wishes.has(fid), ts: Date.now() };
+      saveMeta();
+      scheduleCloudPush();
+    }
+  };
+
+  const _origImportSyncCode = importSyncCode;
+  importSyncCode = function() {
+    _origImportSyncCode();
+    const now = Date.now();
+    cloudMeta.rateTs = now;
+    cloudMeta.initCashTs = now;
+    Object.keys(expState.actuals || {}).forEach(pid => {
+      expState.actuals[pid].ts = now;
+      cloudMeta.actualsTs[pid] = now;
+    });
+    (expState.extras || []).forEach(ex => { ex.updatedAt = now; });
+    saveMeta();
+    scheduleCloudPush();
+  };
+
+  // ===================== PUBLIC MODAL & PAIRING ACTIONS =====================
+  window.cloudSyncNow = cloudSyncNow;
+
+  window.openCloudSyncModal = function() {
+    const kIn = document.getElementById("cs-key-input");
+    if (kIn) kIn.value = getCloudKey();
+    const dIn = document.getElementById("cs-device-name");
+    if (dIn) dIn.value = getDeviceName();
+    updateCloudUI();
+    const m = document.getElementById("cloud-sync-modal");
+    if (m) m.classList.add("open");
+  };
+
+  window.closeCloudSyncModal = function() {
+    const m = document.getElementById("cloud-sync-modal");
+    if (m) m.classList.remove("open");
+  };
+
+  window.saveCloudDeviceName = function() {
+    const dIn = document.getElementById("cs-device-name");
+    const name = ((dIn && dIn.value) || "").trim().slice(0, 18);
+    try { localStorage.setItem(CLOUD_DEV_NAME_STORE, name); } catch (e) {}
+    showToast(name ? ("本机昵称已设为：" + name) : "已清除本机昵称");
+  };
+
+  window.applyCloudKeyInput = function() {
+    const kIn = document.getElementById("cs-key-input");
+    const raw = ((kIn && kIn.value) || "").trim();
+    // Also accept pasting a full #sync=... link!
+    const m = raw.match(/#sync=([A-Za-z0-9_-]+)/);
+    const cleanKey = m ? m[1] : raw;
+    if (!cleanKey || cleanKey.length < 8) {
+      showToast("请输入有效的同步暗号（例如 hkd26-...）");
+      return;
+    }
+    setCloudKey(cleanKey);
+    if (kIn) kIn.value = cleanKey;
+    serverVersion = 0;
+    roomHash = "";
+    disconnectRealtimeWS();
+    cloudSyncNow("pair");
+  };
+
+  window.copyCloudPairLink = function() {
+    const key = getCloudKey();
+    if (!key) {
+      showToast("本机尚未配对，请先粘贴同步暗号连接");
+      openCloudSyncModal();
+      return;
+    }
+    const base = (location.protocol === "https:")
+      ? (location.origin + location.pathname)
+      : CANONICAL_URL;
+    const pairUrl = base + "#sync=" + encodeURIComponent(key);
+    copyText(pairUrl, "✅ 专属配对链接已复制！直接发微信给对象，点开即自动同步");
+  };
+
+  window.unlinkCloudSync = function() {
+    if (!confirm("确定解除本机的云端同步配对吗？（本地已有记录不会丢失，重新打开配对链接可随时恢复同步）")) return;
+    disconnectRealtimeWS();
+    setCloudKey("");
+    serverVersion = 0;
+    roomHash = "";
+    try {
+      localStorage.removeItem(CLOUD_VER_STORE);
+      localStorage.removeItem(CLOUD_HASH_STORE);
+    } catch (e) {}
+    syncStatus = "unpaired";
+    updateCloudUI();
+    const kIn = document.getElementById("cs-key-input");
+    if (kIn) kIn.value = "";
+    showToast("已解除本机云端配对");
+  };
+
+  // ===================== AUTO-PAIR FROM URL HASH & LIFECYCLE =====================
+  function captureHashSyncKey() {
+    try {
+      const h = location.hash || "";
+      const m = h.match(/sync=([A-Za-z0-9_-]{8,64})/);
+      if (m && m[1]) {
+        const prev = getCloudKey();
+        setCloudKey(m[1]);
+        // Strip secret key from browser URL bar immediately so screenshots/shares don't expose it
+        try {
+          history.replaceState(null, "", location.pathname + location.search);
+        } catch (e) {
+          try { location.hash = ""; } catch (e2) {}
+        }
+        return prev !== m[1];
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const newlyPaired = captureHashSyncKey();
+    updateCloudUI();
+    if (getCloudKey()) {
+      setTimeout(() => cloudSyncNow(newlyPaired ? "pair" : "init"), 150);
+    }
+
+    // Pull immediately when switching back to tab or regaining signal
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && getCloudKey()) {
+        cloudSyncNow("visible");
+        if (!wsConnected && roomHash) connectRealtimeWS();
+      }
+    });
+    window.addEventListener("online", () => {
+      if (getCloudKey()) cloudSyncNow("online");
+    });
+    window.addEventListener("offline", () => {
+      if (getCloudKey()) {
+        syncStatus = "offline";
+        disconnectRealtimeWS();
+        updateCloudUI();
+      }
+    });
+    // Gentle 15-second active-tab version check as backup when WebSocket is blocked
+    setInterval(() => {
+      if (document.visibilityState === "visible" && getCloudKey() && !syncInFlight) {
+        cloudSyncNow(isDirty ? "local" : "poll");
+      }
+    }, 15000);
+  });
+})();
 
 </script>
 </body>
