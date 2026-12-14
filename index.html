@@ -1511,6 +1511,310 @@ button { font-family: inherit; }
   .qa-btn { padding: 5px 8px; font-size: 11.5px; }
 }
 
+
+/* ===================== V10 6-TAB BOTTOM NAV & PACKING LIST MANAGER ===================== */
+.bottom-nav {
+  grid-template-columns: repeat(6, 1fr);
+  padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+}
+.bnav-btn { font-size: 10px; padding: 5px 1px; }
+
+/* Deep Harbor Compact Packing Progress Hero */
+.pack-hero {
+  background: linear-gradient(135deg, #14487A 0%, #0F2D4D 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(15, 45, 77, 0.14);
+}
+.ph-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ph-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ph-remain-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FEF3C7;
+}
+.ph-remain-pill.all-done {
+  background: rgba(16, 185, 129, 0.25);
+  color: #A7F3D0;
+}
+.ph-stats-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.ph-big-num {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.ph-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.ph-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #34D399, #6EE7B7);
+  border-radius: 99px;
+  transition: width 0.22s ease;
+}
+.ph-bag-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.ph-bag-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Inline Quick-Add Card */
+.pack-add-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.pa-row-1 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.pa-name-in {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.pa-name-in:focus {
+  outline: none;
+  border-color: var(--harbor);
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(20, 72, 122, 0.1);
+}
+.pa-add-btn {
+  border: none;
+  background: var(--harbor);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pa-add-btn:hover { background: var(--harbor-deep); }
+.pa-row-2 {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.pa-sel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--ink-2);
+  background: #fff;
+}
+.pa-note-in {
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+.pa-note-in:focus { outline: none; border-color: var(--harbor); }
+
+/* Filters */
+.pack-filters {
+  margin-bottom: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+/* Category Groups & Item Rows */
+.pack-group {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.pg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pg-head-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pg-head-cnt {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pg-head-cnt.done { color: var(--pine); }
+
+.pack-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background 0.12s, opacity 0.15s;
+}
+.pack-row:last-child { border-bottom: none; }
+.pack-row.is-checked {
+  background: #F7FBF9;
+  opacity: 0.62;
+}
+.pack-chk-btn {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  border: 2px solid #CBD5E1;
+  background: #fff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s;
+  padding: 0;
+}
+.pack-row.is-checked .pack-chk-btn {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+.pack-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.pack-name-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pack-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.pack-row.is-checked .pack-name {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.pack-bag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.pb-carry { background: var(--harbor-soft); color: var(--harbor); }
+.pb-check { background: var(--amber-soft); color: var(--amber); }
+.pb-wear { background: var(--pine-soft); color: var(--pine); }
+.pack-note {
+  font-size: 11.8px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.pack-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.pack-ico-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.pack-ico-btn:hover { border-color: var(--harbor); color: var(--harbor); }
+.pack-ico-btn.del:hover { border-color: var(--brick); color: var(--brick); background: var(--brick-soft); }
+
+.pack-footer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+}
+
 </style>
 </head>
 <body>
@@ -1529,6 +1833,7 @@ button { font-family: inherit; }
       <button type="button" class="dnav-btn active" data-sec="sec-days" onclick="switchSec('sec-days')">行程</button>
       <button type="button" class="dnav-btn" data-sec="sec-food" onclick="switchSec('sec-food')">美食 (62)</button>
       <button type="button" class="dnav-btn" data-sec="sec-budget" onclick="switchSec('sec-budget')">记账对比</button>
+      <button type="button" class="dnav-btn" data-sec="sec-pack" onclick="switchSec('sec-pack')">物品清单</button>
       <button type="button" class="dnav-btn" data-sec="sec-photo" onclick="switchSec('sec-photo')">机位 (31)</button>
       <button type="button" class="dnav-btn" data-sec="sec-kit" onclick="switchSec('sec-kit')">锦囊·手信</button>
     </nav>
@@ -1553,6 +1858,10 @@ button { font-family: inherit; }
   <button type="button" class="bnav-btn" data-sec="sec-budget" onclick="switchSec('sec-budget')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
     <span>记账</span>
+  </button>
+  <button type="button" class="bnav-btn" data-sec="sec-pack" onclick="switchSec('sec-pack')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>物品</span>
   </button>
   <button type="button" class="bnav-btn" data-sec="sec-photo" onclick="switchSec('sec-photo')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -6299,6 +6608,82 @@ button { font-family: inherit; }
 </section>
 
 
+
+<section id="sec-pack" class="section-view">
+  <div class="pack-hero">
+    <div class="ph-top">
+      <div class="ph-title">🧳 出发必备 &amp; 物品清单</div>
+      <span class="ph-remain-pill" id="pack-remain-pill">还差 38 件没装</span>
+    </div>
+    <div class="ph-stats-row">
+      <div><span class="ph-big-num" id="pack-done-num">0</span> <span id="pack-total-num">/ 38 件已整理好</span></div>
+      <span id="pack-pct-txt">0%</span>
+    </div>
+    <div class="ph-bar"><div class="ph-bar-fill" id="pack-bar-fill"></div></div>
+    <div class="ph-bag-chips">
+      <span class="ph-bag-chip" id="pack-carry-stat">🎒 随身待装：0 件（港快/春秋严控 ≤7kg）</span>
+      <span class="ph-bag-chip" id="pack-check-stat">🧳 托运待装：0 件</span>
+    </div>
+  </div>
+
+  <!-- Fast Inline Add Bar -->
+  <div class="pack-add-card">
+    <div class="pa-row-1">
+      <input type="text" id="pa-name" class="pa-name-in" maxlength="60" placeholder="想到要带什么，直接输入回车添加…" onkeydown="if(event.key==='Enter'){event.preventDefault();addPackingItem();}">
+      <button type="button" class="pa-add-btn" onclick="addPackingItem()">+ 添加</button>
+    </div>
+    <div class="pa-row-2">
+      <select id="pa-cat" class="pa-sel" aria-label="物品分类">
+        <option value="证件支付">🪪 证件支付</option>
+        <option value="电子数码">🔌 电子数码</option>
+        <option value="暴雪穿衣">🧥 暴雪穿衣</option>
+        <option value="健康药品">💊 健康药品</option>
+        <option value="酒店洗漱">🧴 酒店洗漱</option>
+        <option value="收纳其他" selected>🛍️ 收纳其他</option>
+      </select>
+      <select id="pa-bag" class="pa-sel" aria-label="放置位置">
+        <option value="carry">🎒 放随身包</option>
+        <option value="check">🧳 放托运箱</option>
+        <option value="wear">🧥 穿在身上</option>
+      </select>
+      <input type="text" id="pa-note" class="pa-note-in" maxlength="80" placeholder="备注（可选：数量/放哪层）" onkeydown="if(event.key==='Enter'){event.preventDefault();addPackingItem();}">
+    </div>
+  </div>
+
+  <!-- Quick Filters -->
+  <div class="pack-filters">
+    <div class="ff-city-scroll" id="pack-status-filters">
+      <button type="button" class="f-btn active" data-ps="all" onclick="setPackStatusFilter('all', this)">全部</button>
+      <button type="button" class="f-btn" data-ps="todo" onclick="setPackStatusFilter('todo', this)">⏳ 还没带</button>
+      <button type="button" class="f-btn" data-ps="done" onclick="setPackStatusFilter('done', this)">✓ 已装好</button>
+      <button type="button" class="f-btn" data-ps="carry" onclick="setPackStatusFilter('carry', this)">🎒 仅随身</button>
+      <button type="button" class="f-btn" data-ps="check" onclick="setPackStatusFilter('check', this)">🧳 仅托运</button>
+    </div>
+    <div class="ff-city-scroll" id="pack-cat-filters">
+      <button type="button" class="f-btn active" data-pc="全部" onclick="setPackCatFilter('全部', this)">全部分类</button>
+      <button type="button" class="f-btn" data-pc="证件支付" onclick="setPackCatFilter('证件支付', this)">🪪 证件</button>
+      <button type="button" class="f-btn" data-pc="电子数码" onclick="setPackCatFilter('电子数码', this)">🔌 数码</button>
+      <button type="button" class="f-btn" data-pc="暴雪穿衣" onclick="setPackCatFilter('暴雪穿衣', this)">🧥 穿衣</button>
+      <button type="button" class="f-btn" data-pc="健康药品" onclick="setPackCatFilter('健康药品', this)">💊 药品</button>
+      <button type="button" class="f-btn" data-pc="酒店洗漱" onclick="setPackCatFilter('酒店洗漱', this)">🧴 洗漱</button>
+      <button type="button" class="f-btn" data-pc="收纳其他" onclick="setPackCatFilter('收纳其他', this)">🛍️ 收纳</button>
+    </div>
+  </div>
+
+  <!-- Grouped Interactive List -->
+  <div id="pack-groups-wrap"></div>
+
+  <!-- Footer Batch Utilities -->
+  <div class="pack-footer-tools">
+    <span style="font-size:11.8px;color:var(--muted);">☁️ 增删改与打勾均自动同步两台手机；12/22 返程退房前可清空勾选复查一次！</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="qa-btn" onclick="uncheckAllPacking()">☐ 清空勾选（返程复查）</button>
+      <button type="button" class="qa-btn" onclick="restoreDefaultPacking()">↺ 补回默认必备项</button>
+    </div>
+  </div>
+</section>
+
+
 <section id="sec-photo" class="section-view">
   <div class="sec-head">
     <h2>📸 7天北海道必拍机位 &amp; 狂拍出片清单</h2>
@@ -6831,10 +7216,56 @@ button { font-family: inherit; }
       </div>
 
       <ul class="cloud-hint-list">
-        <li><strong>同步内容</strong>：实时记账（含临时开销）、汇率与现金设置、行程打卡勾选、美食想吃红心、拍照机位进度、行前清单。</li>
+        <li><strong>同步内容</strong>：实时记账（含临时开销）、汇率与现金设置、<strong>行李物品清单（增删改与打勾）</strong>、行程打卡勾选、美食想吃红心、拍照机位进度、行前清单。</li>
         <li><strong>不同步内容</strong>：你当前翻到第几天/滚动位置各自独立，两台手机互不抢屏。</li>
         <li><strong>断网安全</strong>：地铁/JR 隧道/飞机上照常记账打卡，恢复网络自动合并上传，不会互相覆盖。</li>
       </ul>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="pack-edit-modal" onclick="if(event.target===this)closePackEditModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>✏️ 编辑物品</h3>
+      <button type="button" class="modal-close" onclick="closePackEditModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <input type="hidden" id="pe-id">
+      <div>
+        <label class="fg-lbl">物品名称</label>
+        <input type="text" id="pe-name" class="fg-input" maxlength="60" placeholder="输入物品名称">
+      </div>
+      <div class="fg-row2">
+        <div>
+          <label class="fg-lbl">分类</label>
+          <select id="pe-cat" class="fg-select">
+            <option value="证件支付">🪪 证件支付</option>
+            <option value="电子数码">🔌 电子数码</option>
+            <option value="暴雪穿衣">🧥 暴雪穿衣</option>
+            <option value="健康药品">💊 健康药品</option>
+            <option value="酒店洗漱">🧴 酒店洗漱</option>
+            <option value="收纳其他">🛍️ 收纳其他</option>
+          </select>
+        </div>
+        <div>
+          <label class="fg-lbl">放置位置</label>
+          <select id="pe-bag" class="fg-select">
+            <option value="carry">🎒 放随身包</option>
+            <option value="check">🧳 放托运箱</option>
+            <option value="wear">🧥 穿在身上</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="fg-lbl">备注提醒（可选）</label>
+        <input type="text" id="pe-note" class="fg-input" maxlength="100" placeholder="例如：2本、放夹层、严禁托运">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-full btn-full-danger" onclick="deleteEditingPackItem()">🗑️ 删除</button>
+      <button type="button" class="btn-full btn-full-primary" onclick="savePackEditModal()">保存修改</button>
     </div>
   </div>
 </div>
@@ -8343,6 +8774,362 @@ toggleAllStopDrawers = function() {
 };
 
 
+/* ===================== V10 INTERACTIVE PACKING LIST MANAGER (CRUD + CLOUD SYNC) ===================== */
+const PACK_STATE_KEY = "hokkaido_v10_packing_state";
+const PACK_CATS = [
+  { id: "证件支付", label: "🪪 证件、支付与凭证" },
+  { id: "电子数码", label: "🔌 电子数码与通讯" },
+  { id: "暴雪穿衣", label: "🧥 北海道 12 月暴雪穿衣" },
+  { id: "健康药品", label: "💊 专属健康与药品（桥本/护胃）" },
+  { id: "酒店洗漱", label: "🧴 酒店防坑与洗漱保湿" },
+  { id: "收纳其他", label: "🛍️ 打包收纳与扫货神器" }
+];
+const PACK_BAG_META = {
+  carry: { label: "🎒 随身", cls: "pb-carry" },
+  check: { label: "🧳 托运", cls: "pb-check" },
+  wear:  { label: "🧥 身上", cls: "pb-wear" }
+};
+
+const DEFAULT_PACK_ITEMS = [
+  // 证件支付
+  { id:"pk-doc-1", cat:"证件支付", bag:"carry", name:"护照原件（2本）+ 首页拍照备用", note:"免税购物每次都要出示原件，千万别放托运箱！" },
+  { id:"pk-doc-2", cat:"证件支付", bag:"carry", name:"身份证 / 港澳通行证 / 医保卡", note:"12/16 早上深大总院看医生 + 深圳湾口岸过关用" },
+  { id:"pk-doc-3", cat:"证件支付", bag:"carry", name:"买 JR 北斗 15 号的原付款实体信用卡", note:"🔥 12/17 去 JR 函馆站绿机领纸质票必须核验原卡 + 取票码！" },
+  { id:"pk-doc-4", cat:"证件支付", bag:"carry", name:"日本动态 eVISA 登录确认", note:"边检看实时倒计时页（机场免费 Wi-Fi：FreeWiFi-NARITA），不认静态截图" },
+  { id:"pk-doc-5", cat:"证件支付", bag:"carry", name:"Visit Japan Web (VJW) 入境 & 海关二维码截图", note:"出发前 2 人都填好并存相册离线备用" },
+  { id:"pk-doc-6", cat:"证件支付", bag:"carry", name:"Visa / Mastercard 实体卡 + 银联卡", note:"函馆机场帝产巴士只收现金或 Visa/MC，不能刷西瓜卡" },
+  { id:"pk-doc-7", cat:"证件支付", bag:"carry", name:"已换的 4 万日元现金 + 拉链零钱袋", note:"日本硬币极多，给帝产巴士、三角市场、老拉面店、投币柜用" },
+  { id:"pk-doc-8", cat:"证件支付", bag:"carry", name:"香港乘车码（微信/支付宝）或少量港币", note:"坐 B3X + A36 巴士去香港机场，留好支付记录用于退 400 港币离境税" },
+  { id:"pk-doc-9", cat:"证件支付", bag:"carry", name:"机票 / 3 家酒店 / 携程南北线确认单", note:"全部存手机离线相册，关键页建议打一份纸质放包里" },
+
+  // 电子数码
+  { id:"pk-el-1", cat:"电子数码", bag:"carry", name:"已买日本 7 天 eSIM / 流量卡（+ 取卡针）", note:"存好激活二维码离线截图；实体卡记得带取卡针和原卡收纳袋" },
+  { id:"pk-el-2", cat:"电子数码", bag:"carry", name:"Apple Pay 绑好西瓜卡 (Suica) 并充值", note:"先充 ¥3,000–¥5,000 日元，函馆市电/地铁/小樽 JR/便利店秒刷" },
+  { id:"pk-el-3", cat:"电子数码", bag:"carry", name:"国内手机号开通国际漫游（关闭数据漫游）", note:"只用来免费收银行卡/软件短信验证码，避免刷卡验证收不到短信" },
+  { id:"pk-el-4", cat:"电子数码", bag:"carry", name:"充电宝 1–2 个（≤100Wh，严禁托运！）", note:"机身需有清晰容量标识；北海道零下拍照手机掉电极快" },
+  { id:"pk-el-5", cat:"电子数码", bag:"carry", name:"多口快充头 + 手机/手表数据线", note:"日本双扁脚 100V，国内两脚插头直插；如有三脚插头必带转换头" },
+  { id:"pk-el-6", cat:"电子数码", bag:"carry", name:"相机 / 备用电池 / 内存卡 / 自拍杆（按需）", note:"备用锂电池严禁托运，放贴身口袋保暖防低温掉电" },
+  { id:"pk-el-7", cat:"电子数码", bag:"carry", name:"降噪耳机 / 耳机", note:"两段航班 + 近 4 小时北斗列车补觉神器" },
+
+  // 暴雪穿衣
+  { id:"pk-cl-1", cat:"暴雪穿衣", bag:"wear",  name:"防风防雪长款羽绒服 / 冲锋衣", note:"直接穿身上登机，省托运和随身行李重量" },
+  { id:"pk-cl-2", cat:"暴雪穿衣", bag:"check", name:"内搭毛衣 / 卫衣 / 抓绒（2–3 套）", note:"室内暖气 24°C 进屋必脱外套；吃达摩烤肉那天避开易吸味贵毛衣" },
+  { id:"pk-cl-3", cat:"暴雪穿衣", bag:"check", name:"保暖内衣（秋衣秋裤 / 发热内衣 2–3 套）", note:"洋葱式穿法最实用，室内热也不会闷" },
+  { id:"pk-cl-4", cat:"暴雪穿衣", bag:"check", name:"加绒防风裤 / 保暖打底裤 + 外裤", note:"函馆山、天狗山、旭山动物园风大，单穿牛仔裤会冻僵" },
+  { id:"pk-cl-5", cat:"暴雪穿衣", bag:"wear",  name:"深齿防水防滑雪地靴 + 硅胶防滑冰爪（2副）", note:"🔥 函馆八幡坂、小樽斜坡全是压实冰面！进室内/JR 站记得摘冰爪" },
+  { id:"pk-cl-6", cat:"暴雪穿衣", bag:"carry", name:"保暖四件套：帽子、围巾、触屏手套、厚羊毛袜", note:"防风触屏手套零下掏手机看导航救命；厚袜多备 2 双防进雪湿透" },
+  { id:"pk-cl-7", cat:"暴雪穿衣", bag:"check", name:"暖宝宝贴 + 足底暖贴（15–20 片）", note:"贴腰腹护胃、贴鞋底看夜景企鹅、贴手机背防低温关机" },
+  { id:"pk-cl-8", cat:"暴雪穿衣", bag:"check", name:"换洗内衣裤 / 睡衣（或一次性内裤）", note:"7 天带轻便睡衣和一次性内裤省洗晒" },
+
+  // 健康药品
+  { id:"pk-md-1", cat:"健康药品", bag:"carry", name:"女生桥本日常药（如优甲乐，7天+多备3天量）", note:"🔥 带原包装放随身包，绝不托运防丢箱！" },
+  { id:"pk-md-2", cat:"健康药品", bag:"carry", name:"护胃常备药（胃药 / 益生菌 / 蒙脱石散）", note:"平时吃惯的护胃药随身带，到狸小路再补买太田胃散" },
+  { id:"pk-md-3", cat:"健康药品", bag:"carry", name:"应急药：布洛芬 / 晕车药 / 创可贴 / 抗过敏", note:"D4/D6 携程大巴单程 2–3 小时备晕车药；⚠️ 勿带含伪麻黄碱/可待因感冒药" },
+  { id:"pk-md-4", cat:"健康药品", bag:"carry", name:"保温杯（350–500ml，过安检前倒空）", note:"女生护胃神器！香港机场和酒店装热水随时喝口热的" },
+  { id:"pk-md-5", cat:"健康药品", bag:"carry", name:"一次性口罩（10–15 个）", note:"机舱防干燥、雪地挡冷风、跟团大巴防护" },
+
+  // 酒店洗漱
+  { id:"pk-ht-1", cat:"酒店洗漱", bag:"check", name:"一次性拖鞋 / 轻便折叠拖鞋（2 双）", note:"🔥 D1 东横 INN 成田机场不提供一次性拖鞋，必自带！" },
+  { id:"pk-ht-2", cat:"酒店洗漱", bag:"carry", name:"隔音耳塞（2 副）", note:"东横 INN 临近跑道且隔音一般，D2 要 05:15 起床睡好关键" },
+  { id:"pk-ht-3", cat:"酒店洗漱", bag:"check", name:"极度保湿护肤：面霜 / 润唇膏 / 护手霜 / 面膜", note:"超 100ml 液体/膏体必放托运箱！北海道暖气干到爆皮，润唇膏随身带" },
+  { id:"pk-ht-4", cat:"酒店洗漱", bag:"check", name:"洗漱化妆 + 隐形眼镜/护理液 + 扎发皮筋", note:"D2 函馆酒店顶楼泡温泉长发必须盘起不能沾水" },
+  { id:"pk-ht-5", cat:"酒店洗漱", bag:"check", name:"便携折叠晴雨雪伞（1–2 把）", note:"下大雪时撑伞防止羽绒服化雪打湿" },
+
+  // 收纳其他
+  { id:"pk-bg-1", cat:"收纳其他", bag:"check", name:"手持便携行李秤", note:"🔥 港快 UO650 和春秋 IJ857 随身包严控 ≤7kg（超重罚 800 港币）" },
+  { id:"pk-bg-2", cat:"收纳其他", bag:"carry", name:"可折叠扩容手提袋 / 环保购物袋（1–2 个）", note:"日本塑料袋收费，买药妆零食手信超好用" },
+  { id:"pk-bg-3", cat:"收纳其他", bag:"check", name:"手卷真空压缩袋（2–3 个，大箱留 1/3 空位）", note:"2 个大箱出发别塞满，留空间装八音盒、药妆与新千岁零食" },
+  { id:"pk-bg-4", cat:"收纳其他", bag:"carry", name:"日常随身斜挎包 / 小双肩包", note:"每天轻装逛街装护照、现金、充电宝、保温杯、暖宝宝" }
+];
+
+function defaultPackingState() {
+  return {
+    items: DEFAULT_PACK_ITEMS.map(it => Object.assign({}, it, { checked: false, ts: 1, updatedAt: 1 })),
+    del: {},
+    resetTs: 0
+  };
+}
+
+function loadPackingState() {
+  try {
+    const raw = localStorage.getItem(PACK_STATE_KEY);
+    if (!raw) return defaultPackingState();
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.items)) return defaultPackingState();
+    return {
+      items: parsed.items.map(it => ({
+        id: String(it.id),
+        cat: String(it.cat || "收纳其他"),
+        bag: PACK_BAG_META[it.bag] ? it.bag : "carry",
+        name: String(it.name || ""),
+        note: String(it.note || ""),
+        checked: !!it.checked,
+        ts: Number(it.ts) || 1,
+        updatedAt: Number(it.updatedAt) || Number(it.ts) || 1
+      })),
+      del: parsed.del && typeof parsed.del === "object" ? parsed.del : {},
+      resetTs: Number(parsed.resetTs) || 0
+    };
+  } catch (e) {
+    return defaultPackingState();
+  }
+}
+
+let packState = loadPackingState();
+let packStatusFilter = "all";
+let packCatFilter = "全部";
+
+function savePackingState(skipCloud) {
+  try { localStorage.setItem(PACK_STATE_KEY, JSON.stringify(packState)); } catch (e) {}
+  if (!skipCloud && typeof window.notifyCloudChange === "function") {
+    window.notifyCloudChange();
+  }
+}
+
+function renderPackingList() {
+  const wrap = document.getElementById("pack-groups-wrap");
+  if (!wrap) return;
+
+  const allItems = packState.items || [];
+  const total = allItems.length;
+  const doneCnt = allItems.filter(i => i.checked).length;
+  const todoCnt = total - doneCnt;
+  const pct = total > 0 ? Math.round(doneCnt / total * 100) : 0;
+  const carryTodo = allItems.filter(i => !i.checked && i.bag === "carry").length;
+  const checkTodo = allItems.filter(i => !i.checked && i.bag === "check").length;
+
+  const dnEl = document.getElementById("pack-done-num");
+  const tnEl = document.getElementById("pack-total-num");
+  const ptEl = document.getElementById("pack-pct-txt");
+  const bfEl = document.getElementById("pack-bar-fill");
+  const rpEl = document.getElementById("pack-remain-pill");
+  const csEl = document.getElementById("pack-carry-stat");
+  const ckEl = document.getElementById("pack-check-stat");
+  if (dnEl) dnEl.textContent = String(doneCnt);
+  if (tnEl) tnEl.textContent = "/ " + total + " 件已整理好";
+  if (ptEl) ptEl.textContent = pct + "%";
+  if (bfEl) bfEl.style.width = pct + "%";
+  if (rpEl) {
+    rpEl.classList.toggle("all-done", total > 0 && todoCnt === 0);
+    rpEl.textContent = total === 0 ? "暂无物品" : (todoCnt === 0 ? "🎉 全部备齐！" : ("还差 " + todoCnt + " 件没装"));
+  }
+  if (csEl) csEl.textContent = "🎒 随身待装：" + carryTodo + " 件（港快/春秋严控 ≤7kg）";
+  if (ckEl) ckEl.textContent = "🧳 托运待装：" + checkTodo + " 件";
+
+  // Update status filter counts
+  const todoBtn = document.querySelector('#pack-status-filters .f-btn[data-ps="todo"]');
+  const doneBtn = document.querySelector('#pack-status-filters .f-btn[data-ps="done"]');
+  if (todoBtn) todoBtn.textContent = "⏳ 还没带 (" + todoCnt + ")";
+  if (doneBtn) doneBtn.textContent = "✓ 已装好 (" + doneCnt + ")";
+
+  const filtered = allItems.filter(it => {
+    if (packStatusFilter === "todo" && it.checked) return false;
+    if (packStatusFilter === "done" && !it.checked) return false;
+    if (packStatusFilter === "carry" && it.bag !== "carry") return false;
+    if (packStatusFilter === "check" && it.bag !== "check") return false;
+    if (packCatFilter !== "全部" && it.cat !== packCatFilter) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = '<div class="card-box" style="text-align:center;color:var(--muted);padding:20px;">' +
+      (packStatusFilter === "todo" && total > 0 ? "🎉 太棒了，当前筛选下所有物品都已装好！" : "当前筛选条件下暂无物品，可在上方随时输入添加。") +
+      '</div>';
+    return;
+  }
+
+  const knownCatIds = PACK_CATS.map(c => c.id);
+  const groups = PACK_CATS.slice();
+  // Catch any custom category gracefully
+  filtered.forEach(it => {
+    if (!knownCatIds.includes(it.cat) && !groups.some(g => g.id === it.cat)) {
+      groups.push({ id: it.cat, label: "📦 " + it.cat });
+    }
+  });
+
+  wrap.innerHTML = groups.map(g => {
+    const gItems = filtered.filter(it => it.cat === g.id);
+    if (!gItems.length) return "";
+    const gAll = allItems.filter(it => it.cat === g.id);
+    const gDone = gAll.filter(it => it.checked).length;
+    const rows = gItems.map(it => {
+      const bm = PACK_BAG_META[it.bag] || PACK_BAG_META.carry;
+      const eid = escHtml(it.id).replace(/'/g, "\\'");
+      return '<div class="pack-row ' + (it.checked ? "is-checked" : "") + '" data-pid="' + escHtml(it.id) + '">' +
+        '<button type="button" class="pack-chk-btn" onclick="togglePackItem(\'' + eid + '\')" aria-label="勾选已整理">' + (it.checked ? "✓" : "") + '</button>' +
+        '<div class="pack-main" onclick="togglePackItem(\'' + eid + '\')">' +
+          '<div class="pack-name-line">' +
+            '<span class="pack-name">' + escHtml(it.name) + '</span>' +
+            '<span class="pack-bag ' + bm.cls + '">' + bm.label + '</span>' +
+          '</div>' +
+          (it.note ? '<div class="pack-note">' + escHtml(it.note) + '</div>' : '') +
+        '</div>' +
+        '<div class="pack-acts">' +
+          '<button type="button" class="pack-ico-btn" onclick="openPackEditModal(\'' + eid + '\')" title="编辑物品">✏️</button>' +
+          '<button type="button" class="pack-ico-btn del" onclick="deletePackItem(\'' + eid + '\')" title="删除物品">🗑️</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    return '<div class="pack-group">' +
+      '<div class="pg-head">' +
+        '<span class="pg-head-title">' + escHtml(g.label) + '</span>' +
+        '<span class="pg-head-cnt ' + (gDone === gAll.length ? "done" : "") + '">' + gDone + ' / ' + gAll.length + '</span>' +
+      '</div>' +
+      rows +
+    '</div>';
+  }).filter(Boolean).join("");
+}
+
+function addPackingItem() {
+  const nEl = document.getElementById("pa-name");
+  const cEl = document.getElementById("pa-cat");
+  const bEl = document.getElementById("pa-bag");
+  const tEl = document.getElementById("pa-note");
+  const name = ((nEl && nEl.value) || "").trim();
+  if (!name) {
+    showToast("先输入要带的物品名称哦");
+    if (nEl) nEl.focus();
+    return;
+  }
+  const now = Date.now();
+  const cat = (cEl && cEl.value) || "收纳其他";
+  const bag = (bEl && bEl.value) || "carry";
+  const note = ((tEl && tEl.value) || "").trim();
+  const id = "pk-u-" + now + "-" + Math.random().toString(36).slice(2, 6);
+  packState.items.unshift({ id, cat, bag, name, note, checked: false, ts: now, updatedAt: now });
+  delete packState.del[id];
+  if (nEl) nEl.value = "";
+  if (tEl) tEl.value = "";
+  // If user is currently filtering another category or "done", switch cleanly so they immediately see their newly added item!
+  if (packCatFilter !== "全部" && packCatFilter !== cat) {
+    const allCatBtn = document.querySelector('#pack-cat-filters .f-btn[data-pc="全部"]');
+    setPackCatFilter("全部", allCatBtn);
+  }
+  if (packStatusFilter === "done") {
+    const allStBtn = document.querySelector('#pack-status-filters .f-btn[data-ps="all"]');
+    setPackStatusFilter("all", allStBtn);
+  }
+  savePackingState();
+  renderPackingList();
+  showToast("✅ 已添加到清单：" + name);
+}
+
+function togglePackItem(id) {
+  const it = packState.items.find(x => x.id === id);
+  if (!it) return;
+  it.checked = !it.checked;
+  it.updatedAt = Date.now();
+  savePackingState();
+  renderPackingList();
+}
+
+function openPackEditModal(id) {
+  const it = packState.items.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById("pe-id").value = it.id;
+  document.getElementById("pe-name").value = it.name;
+  document.getElementById("pe-cat").value = it.cat;
+  document.getElementById("pe-bag").value = it.bag;
+  document.getElementById("pe-note").value = it.note || "";
+  document.getElementById("pack-edit-modal").classList.add("open");
+  setTimeout(() => document.getElementById("pe-name").focus(), 60);
+}
+
+function closePackEditModal() {
+  const m = document.getElementById("pack-edit-modal");
+  if (m) m.classList.remove("open");
+}
+
+function savePackEditModal() {
+  const id = document.getElementById("pe-id").value;
+  const it = packState.items.find(x => x.id === id);
+  if (!it) return;
+  const name = (document.getElementById("pe-name").value || "").trim();
+  if (!name) {
+    showToast("物品名称不能为空");
+    return;
+  }
+  it.name = name;
+  it.cat = document.getElementById("pe-cat").value || it.cat;
+  it.bag = document.getElementById("pe-bag").value || it.bag;
+  it.note = (document.getElementById("pe-note").value || "").trim();
+  it.updatedAt = Date.now();
+  savePackingState();
+  closePackEditModal();
+  renderPackingList();
+  showToast("已更新：" + name);
+}
+
+function deletePackItem(id) {
+  const it = packState.items.find(x => x.id === id);
+  if (!it) return;
+  if (!confirm("确定从清单删除「" + it.name + "」吗？")) return;
+  packState.items = packState.items.filter(x => x.id !== id);
+  packState.del[id] = Date.now();
+  savePackingState();
+  renderPackingList();
+  showToast("已删除：" + it.name);
+}
+
+function deleteEditingPackItem() {
+  const id = document.getElementById("pe-id").value;
+  closePackEditModal();
+  if (id) deletePackItem(id);
+}
+
+function setPackStatusFilter(val, btn) {
+  packStatusFilter = val;
+  document.querySelectorAll("#pack-status-filters .f-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderPackingList();
+}
+
+function setPackCatFilter(val, btn) {
+  packCatFilter = val;
+  document.querySelectorAll("#pack-cat-filters .f-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderPackingList();
+}
+
+function uncheckAllPacking() {
+  if (!confirm("确定清空所有打勾状态吗？（不会删除任何物品，适合 12/22 返程退房前重新核对一遍！）")) return;
+  const now = Date.now();
+  packState.items.forEach(it => {
+    if (it.checked) { it.checked = false; it.updatedAt = now; }
+  });
+  savePackingState();
+  renderPackingList();
+  showToast("已清空勾选，可以开始新一轮复查啦");
+}
+
+function restoreDefaultPacking() {
+  if (!confirm("补回所有被删掉的默认北海道必备项吗？（你手动新增的自定义物品和已打勾状态都会完整保留）")) return;
+  const now = Date.now();
+  const existingIds = new Set(packState.items.map(x => x.id));
+  let added = 0;
+  DEFAULT_PACK_ITEMS.forEach(def => {
+    if (!existingIds.has(def.id)) {
+      packState.items.push(Object.assign({}, def, { checked: false, ts: now, updatedAt: now }));
+      delete packState.del[def.id];
+      added++;
+    }
+  });
+  savePackingState();
+  renderPackingList();
+  showToast(added > 0 ? ("已补回 " + added + " 项默认必备物品") : "默认必备项已经全部都在清单里啦");
+}
+
+// Hook switchSec so opening 物品 refreshes cleanly, and render on load
+const _origSwitchSecV10 = switchSec;
+switchSec = function(id) {
+  _origSwitchSecV10(id);
+  if (id === "sec-pack") renderPackingList();
+};
+document.addEventListener("DOMContentLoaded", () => {
+  renderPackingList();
+});
+
+
 /* ===================== V9 SUPABASE REALTIME TWO-PHONE CLOUD SYNC ===================== */
 (function initHokkaidoCloudSync() {
   const SB_URL = "https://urasbfkrjfhwwdwqruzc.supabase.co";
@@ -8504,8 +9291,74 @@ toggleAllStopDrawers = function() {
       stops: Object.assign({}, cloudMeta.stops),
       shots: Object.assign({}, cloudMeta.shots),
       kits: Object.assign({}, cloudMeta.kits),
-      foods: Object.assign({}, cloudMeta.foods)
+      foods: Object.assign({}, cloudMeta.foods),
+      packing: (typeof packState !== "undefined" && packState) ? {
+        items: (packState.items || []).map(it => ({
+          id: it.id,
+          cat: it.cat,
+          bag: it.bag,
+          name: it.name,
+          note: it.note || "",
+          checked: !!it.checked,
+          ts: Number(it.ts) || 1,
+          updatedAt: Number(it.updatedAt) || Number(it.ts) || 1
+        })),
+        del: Object.assign({}, packState.del || {})
+      } : null
     };
+  }
+
+  function mergePacking(lp, rp) {
+    if (!lp && !rp) return null;
+    if (!rp || !Array.isArray(rp.items)) return lp;
+    if (!lp || !Array.isArray(lp.items)) return rp;
+
+    const del = {};
+    Object.keys(lp.del || {}).forEach(id => { del[id] = Number(lp.del[id]) || 0; });
+    Object.keys(rp.del || {}).forEach(id => {
+      del[id] = Math.max(del[id] || 0, Number(rp.del[id]) || 0);
+    });
+
+    const byId = {};
+    const addList = (list, preferOnTie) => {
+      (list || []).forEach(it => {
+        if (!it || !it.id) return;
+        const uts = Number(it.updatedAt) || Number(it.ts) || 1;
+        const cur = byId[it.id];
+        if (!cur) {
+          byId[it.id] = Object.assign({}, it, { checked: !!it.checked, ts: Number(it.ts) || 1, updatedAt: uts });
+        } else {
+          const curTs = Number(cur.updatedAt) || Number(cur.ts) || 1;
+          if (uts > curTs || (preferOnTie && uts === curTs)) {
+            byId[it.id] = Object.assign({}, it, { checked: !!it.checked, ts: Number(it.ts) || 1, updatedAt: uts });
+          }
+        }
+      });
+    };
+    addList(lp.items, false);
+    addList(rp.items, true);
+
+    const defOrder = {};
+    if (typeof DEFAULT_PACK_ITEMS !== "undefined") {
+      DEFAULT_PACK_ITEMS.forEach((d, idx) => { defOrder[d.id] = idx; });
+    }
+    const items = [];
+    Object.keys(byId).forEach(id => {
+      const it = byId[id];
+      const uts = Number(it.updatedAt) || Number(it.ts) || 1;
+      const dts = Number(del[id]) || 0;
+      if (dts >= uts) return;
+      items.push(it);
+    });
+    items.sort((a, b) => {
+      const aDef = Object.prototype.hasOwnProperty.call(defOrder, a.id);
+      const bDef = Object.prototype.hasOwnProperty.call(defOrder, b.id);
+      if (!aDef && bDef) return -1;
+      if (aDef && !bDef) return 1;
+      if (aDef && bDef) return defOrder[a.id] - defOrder[b.id];
+      return (Number(b.ts) || 0) - (Number(a.ts) || 0);
+    });
+    return { items, del };
   }
 
   function mergeBoolMap(a, b) {
@@ -8642,7 +9495,8 @@ toggleAllStopDrawers = function() {
       stops: mergeBoolMap(localSnap.stops, remoteSnap.stops),
       shots: mergeBoolMap(localSnap.shots, remoteSnap.shots),
       kits: mergeBoolMap(localSnap.kits, remoteSnap.kits),
-      foods: mergeBoolMap(localSnap.foods, remoteSnap.foods)
+      foods: mergeBoolMap(localSnap.foods, remoteSnap.foods),
+      packing: mergePacking(localSnap.packing, remoteSnap.packing)
     };
   }
 
@@ -8713,6 +9567,12 @@ toggleAllStopDrawers = function() {
       if (typeof loadKitChecks === "function") loadKitChecks();
       if (typeof syncWishUI === "function") syncWishUI();
       if (typeof applyFoodFilters === "function" && foodFilter && foodFilter.wishOnly) applyFoodFilters();
+      if (snap.packing && Array.isArray(snap.packing.items) && typeof packState !== "undefined") {
+        packState.items = snap.packing.items.map(it => Object.assign({}, it));
+        packState.del = Object.assign({}, snap.packing.del || {});
+        if (typeof savePackingState === "function") savePackingState(true);
+        if (typeof renderPackingList === "function") renderPackingList();
+      }
     } finally {
       applyingRemote = false;
     }
@@ -9246,6 +10106,7 @@ toggleAllStopDrawers = function() {
 
   // ===================== PUBLIC MODAL & PAIRING ACTIONS =====================
   window.cloudSyncNow = cloudSyncNow;
+  window.notifyCloudChange = scheduleCloudPush;
 
   window.openCloudSyncModal = function() {
     const kIn = document.getElementById("cs-key-input");
